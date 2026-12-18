@@ -23,9 +23,10 @@
 - **Implemented (Phase 3.9):** Exact-pinned @remotion/cli 4.0.550, aligned with remotion and @remotion/media; local synthetic preview render verified with FFprobe.
 - **Implemented (Phase 3.10):** Remotion config defaults to no-overwrite rendering; fixed-path preview and high-quality synthetic demo commands, cross-platform npm scripts, and documentation.
 - **Implemented (Phase 3.11):** Read-only render preflight for external workspaces, JSON Schema validation, protected-file SHA-256 verification, profile-specific MP4 output roots, and no-overwrite checks.
-- **Planned:** Composition-entry-point resolution and controlled Remotion execution after a passing preflight.
-- **Planned:** Human approval gates, render manifests/logging, and post-render protected-file verification.
-- **Planned:** FFprobe verification and visual/audio QC.
+- **Implemented (Phase 3.12):** Controlled external-workspace render execution for the repository-owned synthetic preview only, using temporary staging, no-shell Remotion CLI invocation, post-render protected-file verification, FFprobe metadata validation, and no-overwrite publication.
+- **Planned:** External project composition registration, configurable story/scene props, licensed user asset loading, and a dedicated episode composition template.
+- **Planned:** Human approval and explicit typed confirmation for final masters, post-render manifests, and production render logging.
+- **Planned:** Production FFprobe/FFmpeg QC for audio, freezes, black frames, loudness, and delivery requirements.
 - **Planned:** Four-layer audio router, speech-interval ducking, SFX spacing validator, and configurable mastering profiles.
 
 ## Phase 4 — Canonical Asset Registry & 5-Layer Deduplication (**PLANNED**)
@@ -35,4 +36,3 @@
 ## Phase 5 — WhisperX Alignment, Rendering & QC CLI (**PLANNED**)
 - Read-only WhisperX runner integrated with the protected manifest.
 - Preview gate, final render CLI, FFmpeg freeze/black/loudness checks, and RGB frame inspection.
-- ChatGPT starter prompt and end-to-end starter walkthrough.

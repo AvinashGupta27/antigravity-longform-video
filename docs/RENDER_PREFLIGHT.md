@@ -45,4 +45,4 @@ The operation is read-only: it creates no folders, writes no files, does not mod
 
 ## Current boundary
 
-This is the first production-render safety layer, not a completed production renderer. Composition entry-point selection, a controlled Remotion invocation, final-render approval, render logs/manifests, FFprobe verification, and post-render protected-file re-verification remain planned. Do not interpret a successful preflight as evidence that a video was rendered.
+This is the first production-render safety layer, not a completed production renderer. The controlled synthetic preview runner is implemented in Phase 3.12. External project composition entry-point selection, episode/story inputs, final-render approval, production render manifests, and production FFmpeg/FFprobe QC remain planned. Do not interpret a successful preflight as evidence that a video was rendered.
