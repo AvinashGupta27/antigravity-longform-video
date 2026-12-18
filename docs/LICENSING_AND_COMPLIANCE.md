@@ -13,11 +13,13 @@
 
 ## 2. Separately Licensed External Software (User-Installed)
 
-None of the following tools are bundled in this repository. Users install them separately and are solely responsible for verifying compliance with their respective licenses:
+These software packages are dependencies or future external tools, not Apache-2.0 framework code. Their licenses and terms remain separate:
 
-1. **Remotion (`remotion`, `@remotion/cli`, etc.):**
-   - **Disclosed Separate License:** Governed by the **Remotion License** (Source-Available), *not* Apache-2.0.
-   - **Eligibility Check Required:** Free only for individuals, non-profit organizations, and for-profit companies with up to 3 employees; larger commercial entities must purchase a Remotion Company License (`https://www.remotion.dev/docs/license/pricing`). Users must verify their current eligibility under Remotion's live license terms before installing or rendering.
+1. **Remotion (`remotion`):**
+   - This repository pins Remotion **4.0.550**. It is governed by Remotion's separate source-available license, not Apache-2.0. React/Remotion components in this repository do not change that license.
+   - Remotion's official FAQ and pricing pages define Free License eligibility and Company License requirements. Verify the current terms and eligibility before using Remotion commercially: [pricing](https://www.remotion.dev/pricing), [license FAQ](https://www.remotion.dev/docs/license/faq), and [terms](https://www.remotion.dev/docs/terms).
+   - Remotion 5.0 has separately announced upcoming license changes; those terms apply when upgrading to v5. Do not upgrade the pinned v4 packages without reviewing the v5 terms and migration requirements: [v5 license changes](https://www.remotion.dev/docs/license/5-0-changes).
+   - The Remotion CLI/Studio and rendering adapter are not installed or configured in this phase.
 2. **FFmpeg & FFprobe:**
    - Installed separately by the user; **never** redistributed inside this repository.
    - Different FFmpeg builds carry different licenses (LGPLv2.1+, GPLv2/v3, or builds with optional proprietary/non-free codecs). Users must verify their local FFmpeg build configuration (`ffmpeg -version` / `LICENSE`) for commercial distribution compatibility.

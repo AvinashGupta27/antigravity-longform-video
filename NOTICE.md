@@ -30,3 +30,10 @@ Future phases integrate with external software installed separately by the user.
 ## Bundled Third-Party Fonts
 
 The repository includes unmodified Inter and JetBrains Mono variable WOFF2 font files under the **SIL Open Font License 1.1**. Exact license texts, copyright notices, upstream provenance, source commit, file hashes, and script coverage are recorded in [assets-bundled/fonts/FONT_SOURCES.md](./assets-bundled/fonts/FONT_SOURCES.md) and beside each font family. These font assets retain their own licenses and are not relicensed under Apache-2.0.
+
+
+---
+
+## Separately Licensed Framework Dependencies
+
+The project pins React 19.3.1 and React DOM 19.3.1 (MIT), TypeScript 7.0.2 and its React type definitions (Apache-2.0 / MIT as specified by each package), and Remotion 4.0.550. Remotion is governed by its own source-available license and eligibility terms; it is not relicensed under Apache-2.0. Review the [Remotion pricing](https://www.remotion.dev/pricing), [license FAQ](https://www.remotion.dev/docs/license/faq), [terms](https://www.remotion.dev/docs/terms), and [v5 license changes](https://www.remotion.dev/docs/license/5-0-changes) before upgrading or using in a commercial organisation.

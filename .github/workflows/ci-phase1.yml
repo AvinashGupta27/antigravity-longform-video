@@ -22,5 +22,7 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Syntax check
         run: npm run check:syntax
+      - name: Type-check React primitives
+        run: npm run check:types
       - name: Run unit tests
         run: npm test
