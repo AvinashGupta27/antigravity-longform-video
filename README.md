@@ -47,7 +47,7 @@ Your channel identity, voiceovers, scripts, downloaded stock clips, and rendered
 
 ## 5. Planned Workflow Pillars (Under Development)
 
-- **Channel Style Customization (*Partially Implemented*):** External JSON configuration, three immutable theme presets, WCAG contrast diagnostics, local Inter/JetBrains Mono WOFF2 fonts, typed React/Remotion motion primitives, scene sequencing, and an isolated synthetic composition are implemented. CLI/Studio rendering and audio mastering profiles remain planned. See [`docs/STYLE_CUSTOMIZATION.md`](./docs/STYLE_CUSTOMIZATION.md), [`docs/MOTION_PRIMITIVES.md`](./docs/MOTION_PRIMITIVES.md), and [`docs/SYNTHETIC_DEMO.md`](./docs/SYNTHETIC_DEMO.md).
+- **Channel Style Customization (*Partially Implemented*):** External JSON configuration, three immutable theme presets, WCAG contrast diagnostics, local Inter/JetBrains Mono WOFF2 fonts, typed React/Remotion motion primitives, scene sequencing, an isolated synthetic composition, and safe synthetic CLI render commands are implemented. Production-workspace rendering and audio mastering profiles remain planned. See [`docs/STYLE_CUSTOMIZATION.md`](./docs/STYLE_CUSTOMIZATION.md), [`docs/MOTION_PRIMITIVES.md`](./docs/MOTION_PRIMITIVES.md), and [`docs/SYNTHETIC_DEMO.md`](./docs/SYNTHETIC_DEMO.md).
 - **Asset Licensing & Deduplication (*Planned*):** Canonical JSON asset registry with CSV export, offline license snapshots, SHA-256 + canonical ID + perceptual hash duplicate checks **before** downloading, and strict `UNVERIFIED` blocking for memes or untrusted media. See [`docs/LICENSING_AND_COMPLIANCE.md`](./docs/LICENSING_AND_COMPLIANCE.md) and [`docs/ASSET_DEDUPLICATION.md`](./docs/ASSET_DEDUPLICATION.md).
 - **Voiceover Synchronization (*Planned*):** Read-only WhisperX forced alignment locking original voiceover SHA-256 hashes (`.protected-manifest.json`) so source narration is never trimmed, stretched, or overwritten. See [`docs/WHISPERX_SETUP.md`](./docs/WHISPERX_SETUP.md).
 - **Preview & Final-Render Gates (*Planned*):** Mandatory `1280×720` review preview + FFmpeg freeze/black/loudness inspection and human sign-off before high-resolution final export.
@@ -56,7 +56,7 @@ Your channel identity, voiceovers, scripts, downloaded stock clips, and rendered
 
 ## 6. Installation & Current Verified Commands
 
-### Available Today (Phases 1–3.8 source and tests)
+### Available Today (Phases 1–3.10 source, tests, and synthetic render workflow)
 
 1. Clone or open `antigravity-longform-video` locally.
 2. Install the locked dependency set without running package lifecycle scripts:
