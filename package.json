@@ -15,7 +15,8 @@
     "remotion:studio": "remotion studio demo/src/index.tsx --config=remotion.config.ts",
     "render:demo:preview": "remotion render demo/src/index.tsx SyntheticSceneDemo renders/synthetic-demo-preview.mp4 --codec=h264 --crf=28 --x264-preset=veryfast --image-format=jpeg --jpeg-quality=80 --muted --overwrite=false --config=remotion.config.ts",
     "render:demo:high-quality": "remotion render demo/src/index.tsx SyntheticSceneDemo renders/synthetic-demo-high-quality.mp4 --codec=h264 --crf=18 --x264-preset=medium --image-format=png --muted --overwrite=false --config=remotion.config.ts",
-    "render:preflight": "node cli/render/preflight.mjs"
+    "render:preflight": "node cli/render/preflight.mjs",
+    "render:external:preview": "node cli/render/runExternalPreview.mjs"
   },
   "keywords": [
     "antigravity",
