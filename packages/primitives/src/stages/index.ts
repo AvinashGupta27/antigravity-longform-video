@@ -8,3 +8,5 @@ export { WordEmphasis } from "./WordEmphasis";
 export type { WordEmphasisProps } from "./WordEmphasis";
 export { ImageStage } from "./ImageStage";
 export type { ImageStageProps } from "./ImageStage";
+export { VideoStage } from "./VideoStage";
+export type { VideoStageProps } from "./VideoStage";

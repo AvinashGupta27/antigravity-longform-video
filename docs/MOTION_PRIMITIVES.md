@@ -1,4 +1,4 @@
-# Motion Primitives — Phases 3.1–3.4
+# Motion Primitives — Phases 3.1–3.5
 
 ## Current scope
 
@@ -9,8 +9,9 @@ The typed React primitives are stage components:
 - `TypewriterText`: progressive text reveal at a constant grapheme-cluster pace.
 - `WordEmphasis`: highlights individual word tokens within caller-supplied frame intervals.
 - `ImageStage`: still-image stage rendered through Remotion's loading-aware `Img` component.
+- `VideoStage`: video stage rendered through Remotion's recommended `Video` component from `@remotion/media`.
 
-Frame-driven components use Remotion's `useCurrentFrame()` and must run inside a Remotion composition or Player context. `ImageStage` uses Remotion's `Img` component and must also run inside a Remotion render context. None of these components create a composition, read project files, download assets, or render a complete video by themselves.
+Frame-driven components use Remotion's `useCurrentFrame()` and must run inside a Remotion composition or Player context. Media components also require a Remotion render context. None of these components create a composition, read project files, download assets, or render a complete video by themselves.
 
 ## API
 
@@ -43,7 +44,7 @@ The text reveal segments Unicode grapheme clusters with `Intl.Segmenter`, so com
 - `endFrame`: integer frame at which emphasis ends (exclusive).
 - `separatorAfter`: optional exact text inserted after the token; defaults to one space between tokens.
 
-Intervals use half-open boundaries: a token is active when `startFrame <= currentFrame < endFrame`. Gaps are allowed. Overlapping intervals are allowed and may highlight more than one word. Tokens must be ordered by non-decreasing `startFrame`. By default, active tokens use bold text; active/inactive inline styles and class names can be supplied by the caller.
+Intervals use half-open boundaries: a token is active when `startFrame <= currentFrame < endFrame`. Gaps are allowed. Overlapping intervals are allowed and may highlight more than one token. Tokens must be ordered by non-decreasing `startFrame`. By default, active tokens use bold text; active/inactive inline styles and class names can be supplied by the caller.
 
 The complete assembled sentence remains available to assistive technology while the animated token layer is hidden from it. This component accepts frame values only. Converting WhisperX timestamps (seconds) into frame intervals requires a separate adapter using the composition FPS and is not part of this slice.
 
@@ -59,19 +60,38 @@ The complete assembled sentence remains available to assistive technology while 
 
 The image fills its parent box by default. The parent or supplied style must define usable dimensions. The supplied `style` is merged last and can override defaults. Remotion's `Img` waits for the image to load before rendering a frame, unlike a plain native image element. This is a still-image primitive; it does not handle video clips, transitions, cropping metadata, or asset acquisition.
 
+### VideoStage
+
+`VideoStage` accepts:
+
+- required `src`: a video URL or a path obtained from Remotion's `staticFile()`.
+- required `alt`: an accessible description; pass an empty string for decorative footage.
+- `fit`: `contain` (default), `cover`, `fill`, `none`, or `scale-down`.
+- `playbackRate`: finite positive speed multiplier (default `1`; reverse playback is not supported).
+- `trimBefore`: optional non-negative source-frame trim at the beginning.
+- `durationInFrames`: optional positive frame duration on the parent composition timeline.
+- `muted`: whether to drop source audio (default `true` so the future audio router can own the soundtrack).
+- `loop`: whether to repeat the source when it ends (default `false`).
+- optional `className` and `style`.
+
+The component fills its parent box by default. Use `muted={false}` only when the source video's audio should be included in the composition. The style object is applied to the video canvas and can override the default dimensions. The `Video` component from `@remotion/media` is the recommended API for new Remotion compositions; it uses frame-accurate video extraction during rendering and supports buffering behavior in Player previews.
+
+For local media, keep the file in the composition's public assets directory and pass a path from `staticFile()`. Remote video URLs must permit cross-origin requests for browser-based media access. The component does not download or register assets, inspect source licenses, create a timeline, or route audio tracks.
+
 ## Pure helpers
 
 - `packages/primitives/src/utils/frameProgress.mjs`: `getFrameProgress(frame, options)` and `easeOutCubic(progress)`.
 - `packages/primitives/src/utils/textReveal.mjs`: `splitGraphemes(text)` and `getVisibleGraphemeCount(progress, graphemeCount)`.
 - `packages/primitives/src/utils/wordEmphasis.mjs`: `getActiveWordIndices(frame, words)`.
 - `packages/primitives/src/utils/imageFit.mjs`: `resolveImageFit(fit)`.
+- `packages/primitives/src/utils/videoOptions.mjs`: `resolveVideoOptions(options)`.
 
 The pure helpers are tested independently from Remotion's rendering context.
 
 ## Not implemented in these slices
 
 - Remotion CLI, Studio, composition registration, or rendering commands.
-- Video media components, scene transitions, or transition timing utilities.
+- Scene transitions or transition timing utilities.
 - Audio routing, speech ducking, SFX scheduling, or mastering.
 - WhisperX timestamp conversion or speech-synchronized rendering.
 - Asset fetching, episode/project file access, or timeline generation.
