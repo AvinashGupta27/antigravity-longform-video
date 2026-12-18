@@ -1,41 +1,41 @@
-# External Project Configuration (Phase 2.1)
+# External Project Configuration
 
-> **Status:** Schema definitions and Ajv validation (`validateProjectConfig`, `validateStyleOverride`) are implemented in [`packages/core/src/config/`](../packages/core/src/config/). Runtime theme resolution, font loading, and video rendering remain **planned** for subsequent phases.
+> **Status:** Strict JSON Schema 2020-12 validation and the three built-in theme resolvers are implemented. Font loading, motion rendering, and export integration remain planned.
 
-Every user channel lives in an external workspace directory (`<USER_PROJECT_DIR>/`) configured by two JSON files (see synthetic examples in [`templates/starter-project/`](../templates/starter-project/)).
+User projects remain outside the template repository. Their project.config.json selects a built-in preset; style.override.json optionally replaces only explicitly supplied values.
 
----
+## 1. project.config.json
 
-## 1. `project.config.json`
+Required fields:
+- schemaVersion: 1.
+- project.name: 1–120 characters, non-whitespace.
+- video.width: integer from 320 to 7680.
+- video.height: integer from 180 to 4320.
+- video.fps: number from 1 to 120.
+- style.preset: clean-editorial-light, warm-paper, or dark-telemetry.
 
-Required fields (`schemaVersion: 1`, strict — unknown properties are rejected):
+Optional:
+- project.description: maximum 500 characters.
+- style.overrideFile: one safe filename, with no directory or traversal.
 
-- `schemaVersion`: Must be `1`.
-- `project`:
-  - `name` *(required)*: String (`1–120` chars, non-whitespace).
-  - `description` *(optional)*: String (`0–500` chars).
-- `video`:
-  - `width` *(required)*: Integer (`320–7680`).
-  - `height` *(required)*: Integer (`180–4320`).
-  - `fps` *(required)*: Number (`1–120`).
-- `style`:
-  - `preset` *(required)*: Currently `"clean-editorial-light"` only.
-  - `overrideFile` *(optional)*: Single safe filename only (e.g. `"style.override.json"`); directories, path traversal, leading/trailing spaces, and Windows reserved device names are rejected.
+Unknown properties are rejected.
 
----
+## 2. style.override.json
 
-## 2. `style.override.json`
+schemaVersion: 1 is required. The colors, typography, motion, and layout sections are optional partial overrides. Unknown properties and invalid values are rejected by the Ajv validator.
 
-Optional partial override file (`schemaVersion: 1`, strict — unknown properties are rejected):
+Hex colors may be #RGB, #RGBA, #RRGGBB, or #RRGGBBAA. Alpha is preserved during theme resolution. Contrast checks composite translucent foreground colors over an opaque background; a translucent background is rejected until an explicit opaque backdrop is supplied.
 
-- `schemaVersion` *(required)*: Must be `1`.
-- `colors` *(optional)*: Hexadecimal color strings (`#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`) for `background`, `surface`, `text`, `mutedText`, `border`, `primary`, `secondary`, `success`, `warning`, `danger`.
-- `typography` *(optional)*: `bodyFont`, `monoFont`, `minimumTextPx` (`8–256`), `lineHeight` (`0.8–3`).
-- `motion` *(optional)*: `intensity` (`"subtle" | "balanced" | "energetic" | "aggressive"`), `transition` (`"clip-wipe" | "slide" | "shutter"`), `digitalZoomEnabled` *(boolean)*.
-- `layout` *(optional)*: `bottomSafeMarginPx` (`0–1000`), `hudMode` (`"off" | "minimal" | "full"`).
+## 3. Runtime API
 
----
+- packages/core/src/config/index.mjs: validateProjectConfig(value), validateStyleOverride(value).
+- packages/core/src/theme/index.mjs: listThemePresets(), getThemePreset(name), resolveTheme(name, partialOverride).
+- Contrast utilities: relativeLuminance(hex), getContrastRatio(foreground, background), checkThemeContrast(theme).
 
-## 3. Validation API (`packages/core/src/config/index.mjs`)
+Theme resolution deep-merges only the supported sections and returns a deeply frozen result. It does not silently change low-contrast user choices; call checkThemeContrast(theme) to inspect them.
 
-- `validateProjectConfig(value)` and `validateStyleOverride(value)` run Ajv `8.20.0` in strict mode (`allErrors: true`, `coerceTypes: false`, `useDefaults: false`) against static repository schemas only, returning `{ valid, errors }` with structured field paths without mutating inputs or exposing host filesystem paths.
+WCAG thresholds enforced by the report:
+- Normal text: at least 4.5:1.
+- UI boundaries and semantic accents: at least 3:1.
+
+Theme contrast reports are diagnostic. They do not guarantee accessibility for every font weight, size, state, image, or rendered composition.

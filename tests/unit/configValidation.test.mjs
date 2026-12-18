@@ -132,7 +132,7 @@ test("configValidation: rejects unsupported schemaVersion and unsupported preset
     assert.ok(ov.errors.some((e) => e.path === "/schemaVersion"));
   }
 
-  for (const badPreset of ["dark-telemetry", "warm-paper", "", 123]) {
+  for (const badPreset of ["midnight-neon", "future-preset", "", 123]) {
     const cfg = makeValidProjectConfig();
     cfg.style.preset = badPreset;
     const res = validateProjectConfig(cfg);
@@ -167,7 +167,7 @@ test("configValidation: rejects invalid video dimensions, non-integer dimensions
     assert.equal(res.valid, false);
     assert.ok(
       res.errors.some((e) => e.path === sample.expectedPath),
-      `Expected error at ${sample.expectedPath}`,
+      "Expected error at " + sample.expectedPath,
     );
   }
 });
@@ -196,7 +196,7 @@ test("configValidation: rejects unsafe style.overrideFile filenames", () => {
     const cfg = makeValidProjectConfig();
     cfg.style.overrideFile = badName;
     const res = validateProjectConfig(cfg);
-    assert.equal(res.valid, false, `Should reject overrideFile=${JSON.stringify(badName)}`);
+    assert.equal(res.valid, false, "Should reject overrideFile=" + JSON.stringify(badName));
     assert.ok(res.errors.some((e) => e.path === "/style/overrideFile"));
   }
 });
@@ -233,7 +233,7 @@ test("configValidation: rejects invalid hexadecimal colors", () => {
       schemaVersion: 1,
       colors: { primary: badColor },
     });
-    assert.equal(res.valid, false, `Should reject color=${String(badColor)}`);
+    assert.equal(res.valid, false, "Should reject color=" + String(badColor));
     assert.ok(res.errors.some((e) => e.path === "/colors/primary"));
   }
 });
