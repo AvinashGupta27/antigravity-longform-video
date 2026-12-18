@@ -1,6 +1,6 @@
 # Long-Form Video Production with Antigravity (`antigravity-longform-video`)
 
-> **Status:** **Phases 1–2 complete; Phase 3 in progress** — Security, Configuration, Themes, Fonts, Motion Primitives, Synthetic Composition, and Controlled Preview Rendering (`v0.1.0-alpha.1`)  
+> **Status:** **Minimum End-to-End Episode Pipeline Implemented (`feat/episode-production-pipeline`)** — Security, Configuration, Themes, Fonts, Motion Primitives, Episode Composition, Preview/Approval/Final CLI, Exact Asset Registry & Basic FFprobe/FFmpeg QC (`v0.1.0-alpha.1`)
 > **Disclaimer:** This is an independent open-source framework (Apache-2.0 for original code). It is **not** an official Google product and **not** an official Remotion product.
 
 An independent, Antigravity-ready toolkit for producing configurable, narration-led, faceless long-form videos using programmatic animation, synchronized voiceovers, licensed assets, sound design, and automated quality control.
@@ -22,17 +22,17 @@ An independent, Antigravity-ready toolkit for producing configurable, narration-
 
 ## 3. Required Tools vs. Optional Components
 
-> **Current Note:** Node.js (`>= 20.19.0`), npm, and Git are required. Ajv, React, React DOM, and Remotion are pinned in the lockfile; TypeScript and React type definitions are pinned development tools. Remotion CLI 4.0.550, root registration, an isolated synthetic composition, safe demo-render commands, external-workspace preflight, and a controlled synthetic preview executor are included. Production FFmpeg/FFprobe QC, WhisperX, and asset-deduplication tools are not yet integrated.
+> **Current Note:** Node.js (`>= 20.19.0`), npm, Git, and FFmpeg/FFprobe are required for full episode preview/final rendering and QC. Remotion 4.0.550, React 19.3.1, Ajv 8.20.0, external episode schema/alignment parsing, exact-file SHA-256 asset registry, and `npm run episode` (`register-asset`, `preview`, `approve`, `final`) are implemented. Multi-track audio ducking/mastering, WhisperX execution, perceptual deduplication, and advanced freeze/black/loudness QC remain planned.
 
 | Component | Status | Role | Licensing Note |
 | :--- | :--- | :--- | :--- |
-| **Node.js (`>= 20.19.0`) & npm** | **Required (Phase 1+)** | Security modules, tests, and render orchestration | Node.js MIT |
+| **Node.js (`>= 20.19.0`) & npm** | **Required (Phase 1+)** | Security modules, tests, and episode/render CLI | Node.js MIT |
 | **Git (`2.x`)** | **Required (Phase 1+)** | Version control for template and user projects | GPLv2 |
-| **React 19.3.1 + Remotion 4.0.550** | **Installed (Phase 3.1–3.12)** | Typed motion primitives, composition registration, CLI rendering | React MIT; Remotion has separate license and eligibility terms |
-| **Remotion CLI / Studio** | **Installed (Phase 3.9)** | Composition discovery, Studio preview, local MP4 rendering | Separate Remotion license; review the terms for the pinned 4.0.550 version |
-| **FFmpeg & FFprobe** | **Required for Phase 3.12 local preview verification** | Verify rendered MP4 codec, resolution, FPS, and duration | Install separately or set `FFPROBE_PATH`; verify build and codec licenses |
-| **WhisperX + PyTorch** | *Optional (Alignment Phase)* | Local word-level transcription and forced alignment | Separately installed in isolated Python `.venv`; check model weight licenses |
-| **Perceptual Dedup (`Pillow`, `imagehash`, `fpcalc`)** | *Optional (Asset Phase)* | Pre-download image/video/audio duplicate detection | Separately installed in isolated Python `.venv` |
+| **React 19.3.1 + Remotion 4.0.550** | **Installed (Phase 3)** | Typed motion primitives, `EpisodeMaster` & `SyntheticSceneDemo` rendering | React MIT; Remotion has separate license and eligibility terms |
+| **Remotion CLI / Studio** | **Installed (Phase 3.9+)** | Composition discovery, Studio preview, local MP4 rendering | Separate Remotion license; review the terms for the pinned 4.0.550 version |
+| **FFmpeg & FFprobe** | **Required for preview/final QC** | Verify rendered MP4 codec, resolution, FPS, duration, audio presence, decode integrity | Install separately or pass `--ffprobe` / `--ffmpeg`; verify build and codec licenses |
+| **WhisperX + PyTorch** | *Optional (Not Required)* | Existing WhisperX-style or word-level alignment JSON works directly; WhisperX runner planned | Separately installed in isolated Python `.venv` if used to generate alignments |
+| **Perceptual Dedup (`Pillow`, `imagehash`, `fpcalc`)** | *Optional (Planned)* | Exact SHA-256 / sourceId / URL deduplication is active; perceptual hashing planned | Separately installed in isolated Python `.venv` |
 
 ---
 
@@ -47,10 +47,10 @@ Your channel identity, voiceovers, scripts, downloaded stock clips, and rendered
 
 ## 5. Planned Workflow Pillars (Under Development)
 
-- **Channel Style Customization (*Partially Implemented*):** External JSON configuration, three immutable theme presets, WCAG contrast diagnostics, local Inter/JetBrains Mono WOFF2 fonts, typed React/Remotion motion primitives, scene sequencing, an isolated synthetic composition, safe synthetic CLI render commands, and read-only external-workspace preflight are implemented. Controlled production rendering and audio mastering profiles remain planned. See [`docs/STYLE_CUSTOMIZATION.md`](./docs/STYLE_CUSTOMIZATION.md), [`docs/MOTION_PRIMITIVES.md`](./docs/MOTION_PRIMITIVES.md), and [`docs/SYNTHETIC_DEMO.md`](./docs/SYNTHETIC_DEMO.md).
-- **Asset Licensing & Deduplication (*Planned*):** Canonical JSON asset registry with CSV export, offline license snapshots, SHA-256 + canonical ID + perceptual hash duplicate checks **before** downloading, and strict `UNVERIFIED` blocking for memes or untrusted media. See [`docs/LICENSING_AND_COMPLIANCE.md`](./docs/LICENSING_AND_COMPLIANCE.md) and [`docs/ASSET_DEDUPLICATION.md`](./docs/ASSET_DEDUPLICATION.md).
-- **Voiceover Synchronization (*Planned*):** Read-only WhisperX forced alignment locking original voiceover SHA-256 hashes (`.protected-manifest.json`) so source narration is never trimmed, stretched, or overwritten. See [`docs/WHISPERX_SETUP.md`](./docs/WHISPERX_SETUP.md).
-- **Preview & Final-Render Gates (*Planned*):** Production `1280×720` review previews, FFmpeg/FFprobe inspection, and human sign-off before high-resolution final export.
+- **Channel Style & Episode Pipeline (*Minimal Usable Pipeline Implemented*):** External JSON configuration (`project.config.json`, `style.override.json`, `episodes/*.json`), immutable presets, WCAG contrast checks, bundled fonts, typed Remotion primitives, `EpisodeMaster` composition, allowlisted read-only asset server, `1280×720` preview rendering, human approval receipts, and full-resolution final exports are implemented. Multi-track SFX/music ducking and audio mastering profiles remain planned. See [`docs/STYLE_CUSTOMIZATION.md`](./docs/STYLE_CUSTOMIZATION.md) and [`docs/MOTION_PRIMITIVES.md`](./docs/MOTION_PRIMITIVES.md).
+- **Asset Licensing & Exact Deduplication (*Implemented for Local Workspace Assets; Perceptual Planned*):** External JSON asset registry (`assets/registry/asset-registry.json`) with SHA-256, `sourceId`, and `sourceUrl` exact duplicate detection and `unverified`/`blocked` gating is implemented in `packages/assets/`. CSV export and perceptual pHash/fpcalc matching remain planned.
+- **Voiceover Synchronization (*Alignment JSON Ingestion Implemented; WhisperX Runner Planned*):** Ingests existing WhisperX (`segments[].words[]`) or flat (`words[]`) JSON alignments without requiring WhisperX installation, locks source audio and alignments in `.protected-manifest.json`, and maps timestamps into scene-local `WordEmphasis` frame ranges.
+- **Preview & Final-Render Gates (*Implemented*):** `1280×720` preview generation into `previews/`, explicit human approval receipts (`previews/*.approval.json`) verified against source/preview SHA-256 hashes, `--confirm-final-render` enforcement before `renders/` or `exports/` output, and FFprobe/FFmpeg video+audio+decode integrity checks.
 
 ---
 
@@ -88,9 +88,30 @@ npm run render:preflight -- --project-dir "<ABSOLUTE_EXTERNAL_PROJECT_DIR>" --pr
 
 It validates configuration, protected hashes, output location, and overwrite policy without creating folders or invoking Remotion. See [`docs/RENDER_PREFLIGHT.md`](./docs/RENDER_PREFLIGHT.md).
 
+### Episode Production Workflow (External Workspace)
+
+Given an external workspace with `project.config.json`, optional `style.override.json`, `episodes/<id>.episode.json`, `voiceover/raw/*`, `voiceover/alignments/*.json`, and `assets/media/*`:
+
+1. Register workspace media with exact duplicate detection & SHA-256 protection:
+   ```powershell
+   npm run episode -- register-asset --project-dir "<EXT_DIR>" --id diagram-01 --path assets/media/diagram.png --kind image --license "CC0-1.0"
+   ```
+2. Render a low-cost `1280×720` preview (locks originals + checks FFprobe/FFmpeg video, audio, duration, and decode integrity):
+   ```powershell
+   npm run episode -- preview --project-dir "<EXT_DIR>" --episode episodes/ep01.episode.json --output previews/ep01-preview.mp4
+   ```
+3. Record explicit human approval after reviewing the preview:
+   ```powershell
+   npm run episode -- approve --project-dir "<EXT_DIR>" --preview previews/ep01-preview.mp4 --approved-by "YourName"
+   ```
+4. Render the approved full-resolution master into `renders/` or `exports/`:
+   ```powershell
+   npm run episode -- final --project-dir "<EXT_DIR>" --episode episodes/ep01.episode.json --approval previews/ep01-preview.approval.json --output renders/ep01-final.mp4 --confirm-final-render
+   ```
+
 ### Future Phases (Not Yet Operational)
 
-External project composition registration, story/scene props, user-media loading, final-render approval, production render manifests, audio routing, production FFmpeg QC, WhisperX Python alignment, `init-project`, `check-asset`, and `run-qc` remain **under development** and are documented in [`docs/ROADMAP.md`](./docs/ROADMAP.md). Do not use the synthetic demo renderer to produce or deliver production episodes.
+Audio ducking/SFX mastering profiles (`packages/audio/`), WhisperX Python alignment runner (`tools/whisperx/`), CSV registry export & perceptual deduplication (`tools/media-dedup/`), FFmpeg freeze/black/EBU-R128 QC, ChatGPT starter prompt, and `init-project` remain **under development** and are documented in [`docs/ROADMAP.md`](./docs/ROADMAP.md).
 
 ---
 

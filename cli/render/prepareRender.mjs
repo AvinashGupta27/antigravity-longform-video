@@ -63,7 +63,7 @@ function readValidatedJson({
 
   let parsed;
   try {
-    parsed = JSON.parse(raw);
+    parsed = JSON.parse(raw.replace(/^\uFEFF/, ""));
   } catch {
     throw createSecurityError(
       "RENDER_CONFIG_INVALID_JSON",
@@ -146,12 +146,19 @@ export async function prepareRenderPreflight({
   outputRelPath,
   profile,
   configRelPath = DEFAULT_PROJECT_CONFIG_REL,
+  overwritePolicy = "reject",
   templateRoot,
 }) {
   if (!RENDER_PROFILES.includes(profile)) {
     throw createSecurityError(
       "RENDER_PROFILE_INVALID",
       'Render profile must be either "preview" or "final".',
+    );
+  }
+  if (overwritePolicy !== "reject" && overwritePolicy !== "backup") {
+    throw createSecurityError(
+      "RENDER_OVERWRITE_POLICY_INVALID",
+      'Render overwrite policy must be either "reject" or "backup".',
     );
   }
 
@@ -205,12 +212,21 @@ export async function prepareRenderPreflight({
     templateRoot,
   });
 
-  enforceOverwriteGuard({
-    projectDir,
-    templateRoot,
-    targetRelPath: output.relativePath,
-    policy: "reject",
-  });
+  if (overwritePolicy === "reject") {
+    enforceOverwriteGuard({
+      projectDir,
+      templateRoot,
+      targetRelPath: output.relativePath,
+      policy: "reject",
+    });
+  } else {
+    enforceOverwriteGuard({
+      projectDir,
+      templateRoot,
+      targetRelPath: output.relativePath,
+      policy: "skip-if-fresh",
+    });
+  }
 
   const dimensions = resolveProfileDimensions(projectConfig.video, profile);
 
@@ -227,7 +243,7 @@ export async function prepareRenderPreflight({
     video: Object.freeze(dimensions),
     output: Object.freeze({
       relativePath: output.relativePath,
-      overwritePolicy: "reject",
+      overwritePolicy,
     }),
     protectedFiles: Object.freeze({
       total: protection.total,

@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:antigravity-longform-video:schema:episode:v1",
+  "title": "Antigravity External Episode Definition",
+  "description": "Narration-led episode specification tying voiceover, word alignment, scenes, and verified workspace media together.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "episodeId",
+    "title",
+    "voiceover",
+    "scenes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "episodeId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "\\S"
+    },
+    "voiceover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audioFile",
+        "alignmentFile"
+      ],
+      "properties": {
+        "audioFile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "alignmentFile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "lockOriginal": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "headline"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "kicker": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "caption": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "startSeconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "endSeconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "durationInFrames": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "revealMode": {
+            "type": "string",
+            "enum": ["mask", "slide", "typewriter", "none"]
+          },
+          "showAlignedWords": {
+            "type": "boolean"
+          },
+          "transitionIn": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["cut", "fade", "slide", "wipe"]
+              },
+              "durationInFrames": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "direction": {
+                "type": "string",
+                "enum": ["left", "right", "up", "down"]
+              }
+            }
+          },
+          "media": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "alt"
+            ],
+            "properties": {
+              "assetId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "kind": {
+                "type": "string",
+                "enum": ["image", "video"]
+              },
+              "alt": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "fit": {
+                "type": "string",
+                "enum": ["cover", "contain", "fill", "none", "scale-down"]
+              },
+              "trimBefore": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "playbackRate": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 4
+              },
+              "muted": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

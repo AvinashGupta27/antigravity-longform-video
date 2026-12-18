@@ -1,6 +1,6 @@
 # Architecture Overview
 
-> **Phase 1 Status:** The repository layout and Node.js security foundation are implemented. **Phase 2 Status:** Strict project/style config validation, theme presets, partial override resolution, and WCAG contrast reporting are implemented. React/Remotion motion primitives, media stages, transitions, scene sequencing, the synthetic composition, exact-pinned CLI integration, safe synthetic render commands, local render verification, read-only external-workspace preflight, and a controlled external-workspace synthetic preview executor are implemented; user-project composition registration, controlled production rendering, audio, assets, WhisperX integration, and remaining CLI packages are planned.
+> **Current Status:** Phases 1–2, reusable Remotion primitives, external episode schema & alignment ingestion, exact-file asset registry, allowlisted external episode composition (`EpisodeMaster`), human-gated preview -> approval -> final CLI (`cli/episode/`), and core FFprobe/FFmpeg metadata & decode QC (`packages/qc/`) are implemented. Multi-track audio routing (`packages/audio/`), WhisperX runner (`tools/whisperx/`), and perceptual media dedup (`tools/media-dedup/`) remain planned.
 
 ## 1. Core Design Principles
 
@@ -15,18 +15,20 @@
 
 | Module | Responsibility | Status |
 | :--- | :--- | :--- |
-| cli/lib/ | Path sandboxing, SHA-256 protected manifest, and overwrite guard | **Implemented (Phase 1)** |
-| packages/core/src/config/ | Strict project/style config schemas and Ajv validators | **Implemented (Phase 2.1)** |
-| packages/core/src/theme/ | Built-in presets, partial override resolution, WCAG contrast helpers, deterministic bundled-font loader | **Implemented (Phase 2.2–2.3)** |
-| packages/primitives/ | Frame-driven stages, text/media components, transition effects, and ordered in-composition scene sequencing | **Implemented (Phase 3.1–3.7; partial)** |
-| demo/src/ | Remotion root registration and isolated synthetic composition entry point | **Implemented (Phase 3.8; local render verified)** |
-| remotion.config.ts + package scripts | CLI composition discovery, Studio, and fixed-path no-overwrite synthetic render profiles | **Implemented (Phase 3.9–3.10)** |
-| cli/render/ | Read-only external workspace preflight and controlled synthetic preview execution | **Implemented (Phase 3.11–3.12; production rendering not yet supported)** |
-| packages/audio/ | Speech-interval ducking, SFX spacing validation, and mastering profiles | Planned |
-| packages/assets/ | Canonical JSON asset registry and deduplication | Planned |
-| packages/qc/ | Production FFmpeg checks | Planned |
-| tools/whisperx/ | Isolated read-only voiceover alignment runner | Planned |
-| tools/media-dedup/ | Optional perceptual image/video/audio fingerprinting helper | Planned |
+| `cli/lib/` | Path sandboxing, SHA-256 protected manifest, and overwrite guard | **Implemented (Phase 1)** |
+| `cli/render/` | Read-only external workspace preflight and controlled synthetic preview execution | **Implemented (Phase 3.11–3.12)** |
+| `cli/episode/` | Allowlisted external asset server, episode preview/approve/final pipeline & CLI | **Implemented (Consolidated Episode Pipeline)** |
+| `packages/core/src/config/` | Strict project/style config schemas and Ajv validators | **Implemented (Phase 2.1)** |
+| `packages/core/src/theme/` | Built-in presets, partial override resolution, WCAG contrast helpers, bundled-font loader | **Implemented (Phase 2.2–2.3)** |
+| `packages/core/src/episode/` | Episode schema, WhisperX/flat alignment JSON parser, scene-local word timing mapper | **Implemented (Consolidated Episode Pipeline)** |
+| `packages/primitives/` | Frame-driven stages, transitions, `SceneSeries`, and `EpisodeMaster` composition | **Implemented (Phase 3 + EpisodeComposition)** |
+| `packages/assets/` | Workspace asset registry JSON schema, exact SHA-256/ID/URL dedup, hash verification | **Implemented (Core Registry)** |
+| `packages/qc/` | FFprobe metadata/audio-presence verification and FFmpeg decode integrity checks | **Implemented (Core QC)** |
+| `demo/src/` | Remotion root registration and isolated synthetic composition entry point | **Implemented (Phase 3.8)** |
+| `remotion.config.ts` + scripts | CLI composition discovery, Studio, fixed-path demo & external episode commands | **Implemented** |
+| `packages/audio/` | Speech-interval ducking, SFX spacing validation, and mastering profiles | Planned |
+| `tools/whisperx/` | Isolated read-only voiceover alignment runner | Planned |
+| `tools/media-dedup/` | Optional perceptual image/video/audio fingerprinting helper | Planned |
 
 ## 3. Render Safety Boundary
 
