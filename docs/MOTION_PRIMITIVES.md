@@ -1,4 +1,4 @@
-# Motion Primitives — Phases 3.1–3.2
+# Motion Primitives — Phases 3.1–3.3
 
 ## Current scope
 
@@ -7,6 +7,7 @@ The typed React primitives are frame-driven stage components:
 - `RevealMask`: directional clip-path reveal (`left`, `right`, `up`, `down`).
 - `SlideStage`: directional stage entrance with configurable distance, timing, and optional fade.
 - `TypewriterText`: progressive text reveal at a constant grapheme-cluster pace.
+- `WordEmphasis`: highlights individual word tokens within caller-supplied frame intervals.
 
 They use Remotion's `useCurrentFrame()` and must run inside a Remotion composition or Player context. They do not create a composition, read project files, download assets, or render video by themselves.
 
@@ -14,7 +15,7 @@ They use Remotion's `useCurrentFrame()` and must run inside a Remotion compositi
 
 Import from `packages/primitives/src/stages/index.ts`.
 
-All three components accept optional `className` and `style` props. The caller owns layout, dimensions, typography, colors, and child content. No channel-specific visual style is forced.
+All components accept optional `className` and `style` props where applicable. The caller owns layout, dimensions, typography, colors, and child content. No channel-specific visual style is forced.
 
 `RevealMask` and `SlideStage` accept:
 
@@ -32,17 +33,30 @@ All three components accept optional `className` and `style` props. The caller o
 
 The text reveal segments Unicode grapheme clusters with `Intl.Segmenter`, so combining marks and joined emoji are not revealed as broken fragments. Its visible animated text is hidden from assistive technology while the complete string remains available in a visually hidden text node. The reveal does not synchronize itself to speech; callers must choose timing or provide a future alignment-driven layer.
 
+`WordEmphasis` accepts an ordered `words` array. Each token has:
+
+- `text`: non-empty visible token text (punctuation can be included).
+- `startFrame`: non-negative integer frame at which emphasis begins.
+- `endFrame`: integer frame at which emphasis ends (exclusive).
+- `separatorAfter`: optional exact text inserted after the token; defaults to one space between tokens.
+
+Intervals use half-open boundaries: a token is active when `startFrame <= currentFrame < endFrame`. Gaps are allowed. Overlapping intervals are allowed and may highlight more than one token. Tokens must be ordered by non-decreasing `startFrame`. By default, active tokens use bold text; active/inactive inline styles and class names can be supplied by the caller.
+
+The complete assembled sentence remains available to assistive technology while the animated token layer is hidden from it. This component accepts frame values only. Converting WhisperX timestamps (seconds) into frame intervals requires a separate adapter using the composition FPS and is not part of this slice.
+
 ## Timing helpers
 
 - `packages/primitives/src/utils/frameProgress.mjs`: `getFrameProgress(frame, options)` and `easeOutCubic(progress)`.
 - `packages/primitives/src/utils/textReveal.mjs`: `splitGraphemes(text)` and `getVisibleGraphemeCount(progress, graphemeCount)`.
+- `packages/primitives/src/utils/wordEmphasis.mjs`: `getActiveWordIndices(frame, words)`.
 
-The helpers are pure apart from the standard `Intl.Segmenter` API and are tested independently from Remotion's rendering context.
+The pure helpers are tested independently from Remotion's rendering context.
 
 ## Not implemented in these slices
 
 - Remotion CLI, Studio, composition registration, or rendering commands.
 - Audio routing, speech ducking, SFX scheduling, or mastering.
+- WhisperX timestamp conversion or speech-synchronized rendering.
 - Asset fetching, episode/project file access, or timeline generation.
 - Remaining typography, transition, media, comparison, and diagram primitives.
 
