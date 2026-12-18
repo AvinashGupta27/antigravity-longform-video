@@ -11,10 +11,10 @@
 - **Implemented (Phase 2.2):** Three immutable theme presets, validated partial override resolution, WCAG contrast utilities, and tests.
 - **Implemented (Phase 2.3):** Pinned Inter and JetBrains Mono variable WOFF2 assets (Latin and Latin Extended), exact SIL OFL 1.1 license texts, SHA-256 manifest, local-only stylesheet, deterministic font loader, and integrity tests. Other scripts fall back to host-installed fonts.
 
-## Phase 3 — Typed React Primitives & Audio Engine (**PLANNED**)
-- Generalized motion primitives in packages/primitives.
-- Remotion rendering adapter and minimal typed React starter composition using synthetic fixtures only.
-- Four-layer audio router, speech-interval ducking, SFX spacing validator, and configurable mastering profiles.
+## Phase 3 — Typed React Primitives & Audio Engine (**IN PROGRESS**)
+- **Implemented (Phase 3.1):** Exact-pinned React 19.3.1, React DOM 19.3.1, Remotion 4.0.550, TypeScript 7.0.2, strict TSX type-checking, frame-progress utilities, and the first `RevealMask` and `SlideStage` primitives with unit tests.
+- **Planned:** Additional typography, transition, media, comparison, and diagram primitives; Remotion composition registration, Studio/CLI and a typed synthetic starter composition.
+- **Planned:** Four-layer audio router, speech-interval ducking, SFX spacing validator, and configurable mastering profiles.
 
 ## Phase 4 — Canonical Asset Registry & 5-Layer Deduplication (**PLANNED**)
 - Canonical JSON asset registry and CSV exporter.
