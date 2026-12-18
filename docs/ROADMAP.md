@@ -13,6 +13,7 @@
 
 ## Phase 3 — Typed React Primitives & Audio Engine (**IN PROGRESS**)
 - **Implemented (Phase 3.1):** Exact-pinned React 19.3.1, React DOM 19.3.1, Remotion 4.0.550, TypeScript 7.0.2, strict TSX type-checking, frame-progress utilities, and the first `RevealMask` and `SlideStage` primitives with unit tests.
+- **Implemented (Phase 3.2):** `TypewriterText` for frame-driven, grapheme-safe progressive text reveal, with assistive-technology text preservation and isolated unit tests.
 - **Planned:** Additional typography, transition, media, comparison, and diagram primitives; Remotion composition registration, Studio/CLI and a typed synthetic starter composition.
 - **Planned:** Four-layer audio router, speech-interval ducking, SFX spacing validator, and configurable mastering profiles.
 
