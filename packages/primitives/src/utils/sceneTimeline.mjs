@@ -1,6 +1,6 @@
 import { getTransitionStyle } from "./transitionStyle.mjs";
 
-function resolveTransitionOverlap(transition, sceneIndex) {
+function resolveTransitionOverlap(transition) {
   if (transition === undefined) return 0;
 
   // Reuse the canonical transition validator so the timeline and renderer
@@ -47,7 +47,7 @@ export function planSceneTimeline(scenes) {
       );
     }
 
-    const overlap = resolveTransitionOverlap(scene.transitionIn, index);
+    const overlap = resolveTransitionOverlap(scene.transitionIn);
     if (overlap > scene.durationInFrames) {
       throw new RangeError(
         "scenes[" + index + "].transitionIn cannot be longer than its scene.",
@@ -79,7 +79,8 @@ export function planSceneTimeline(scenes) {
   let previousEndFrame = 0;
 
   for (let index = 0; index < scenes.length; index += 1) {
-    const offsetInFrames = index === 0 ? 0 : -overlaps[index];
+    const overlap = overlaps[index];
+    const offsetInFrames = overlap === 0 ? 0 : -overlap;
     const startFrame = index === 0 ? 0 : previousEndFrame + offsetInFrames;
     const endFrame = startFrame + durations[index];
 
@@ -92,7 +93,7 @@ export function planSceneTimeline(scenes) {
         id: scenes[index].id,
         startFrame,
         durationInFrames: durations[index],
-        overlapInFrames: overlaps[index],
+        overlapInFrames: overlap,
         offsetInFrames,
       }),
     );
