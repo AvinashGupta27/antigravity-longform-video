@@ -24,15 +24,19 @@
 - **Implemented (Phase 3.10):** Remotion config defaults to no-overwrite rendering; fixed-path preview and high-quality synthetic demo commands, cross-platform npm scripts, and documentation.
 - **Implemented (Phase 3.11):** Read-only render preflight for external workspaces, JSON Schema validation, protected-file SHA-256 verification, profile-specific MP4 output roots, and no-overwrite checks.
 - **Implemented (Phase 3.12):** Controlled external-workspace render execution for the repository-owned synthetic preview only, using temporary staging, no-shell Remotion CLI invocation, post-render protected-file verification, FFprobe metadata validation, and no-overwrite publication.
-- **Planned:** External project composition registration, configurable story/scene props, licensed user asset loading, and a dedicated episode composition template.
-- **Planned:** Human approval and explicit typed confirmation for final masters, post-render manifests, and production render logging.
-- **Planned:** Production FFprobe/FFmpeg QC for audio, freezes, black frames, loudness, and delivery requirements.
-- **Planned:** Four-layer audio router, speech-interval ducking, SFX spacing validator, and configurable mastering profiles.
+- **Implemented (Consolidated Episode Pipeline):**
+  - External episode configuration (`packages/core/src/episode/`) & word-level alignment JSON ingestion (`segments[].words[]` or flat `words[]`) without requiring WhisperX.
+  - Typed Remotion `EpisodeMaster` composition (`packages/primitives/src/episode/`) combining `SceneSeries`, `RevealMask`, `SlideStage`, `TypewriterText`, `WordEmphasis`, `ImageStage`, `VideoStage`, bundled fonts, and `@remotion/media` `Audio`.
+  - Allowlisted read-only `127.0.0.1` asset server & human-gated external pipeline CLI (`cli/episode/`): `register-asset`, `preview` (`1280×720` in `previews/`), `approve` (`*.approval.json` with source/preview SHA-256 verification), and `final` (`renders/` or `exports/` with `--confirm-final-render` and overwrite prevention).
+  - Practical asset registry (`packages/assets/`) with Ajv schema validation, exact SHA-256 / `sourceId` / `sourceUrl` duplicate detection, and unverified/blocked asset gating.
+  - Core FFprobe + FFmpeg QC (`packages/qc/`) checking video codec/resolution/FPS, audio stream presence, duration bounds, and decode integrity.
+- **Planned:** Four-layer audio router, speech-interval ducking, SFX spacing validator, and configurable mastering profiles (`packages/audio/`).
+- **Planned:** Advanced FFmpeg `freezedetect`, `blackdetect`, and EBU R128 loudness normalization/QC.
 
-## Phase 4 — Canonical Asset Registry & 5-Layer Deduplication (**PLANNED**)
-- Canonical JSON asset registry and CSV exporter.
-- Pre-download duplicate check CLI and optional Python perceptual/audio fingerprinting helper.
+## Phase 4 — Extended Asset Tooling (**PLANNED**)
+- CSV exporter for `asset-registry.json` and online license-snapshot helpers.
+- Optional Python perceptual/audio fingerprinting helper (`tools/media-dedup/`).
 
-## Phase 5 — WhisperX Alignment, Rendering & QC CLI (**PLANNED**)
-- Read-only WhisperX runner integrated with the protected manifest.
-- Preview gate, final render CLI, FFmpeg freeze/black/loudness checks, and RGB frame inspection.
+## Phase 5 — WhisperX Automation & Creator Onboarding (**PLANNED**)
+- Read-only WhisperX alignment runner (`tools/whisperx/`) integrated with `.protected-manifest.json`.
+- Project scaffolding CLI (`init-project`) and ChatGPT starter prompt.

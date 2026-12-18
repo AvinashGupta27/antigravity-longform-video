@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:antigravity-longform-video:schema:asset-registry:v1",
+  "title": "Antigravity External Workspace Asset Registry",
+  "description": "Canonical external workspace asset registry with exact-file SHA-256 provenance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "updatedAtIso",
+    "assets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "updatedAtIso": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 64
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "assetId",
+          "relativePath",
+          "kind",
+          "sha256",
+          "sizeBytes",
+          "license",
+          "status",
+          "registeredAtIso"
+        ],
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "relativePath": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["image", "video", "audio"]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sourceUrl": {
+            "type": "string",
+            "maxLength": 1024
+          },
+          "sourceId": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "attribution": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "status": {
+            "type": "string",
+            "enum": ["verified", "unverified", "blocked"]
+          },
+          "registeredAtIso": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 64
+          }
+        }
+      }
+    }
+  }
+}
