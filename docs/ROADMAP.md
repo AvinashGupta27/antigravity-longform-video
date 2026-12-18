@@ -11,7 +11,7 @@
 - **Implemented (Phase 2.2):** Three immutable theme presets, validated partial override resolution, WCAG contrast utilities, and tests.
 - **Implemented (Phase 2.3):** Pinned Inter and JetBrains Mono variable WOFF2 assets (Latin and Latin Extended), exact SIL OFL 1.1 license texts, SHA-256 manifest, local-only stylesheet, deterministic font loader, and integrity tests. Other scripts fall back to host-installed fonts.
 
-## Phase 3 — Typed React Primitives & Audio Engine (**IN PROGRESS**)
+## Phase 3 — Typed React Primitives & Rendering Foundation (**IN PROGRESS**)
 - **Implemented (Phase 3.1):** Exact-pinned React 19.3.1, React DOM 19.3.1, Remotion 4.0.550, TypeScript 7.0.2, strict TSX type-checking, frame-progress utilities, and the first RevealMask and SlideStage primitives with unit tests.
 - **Implemented (Phase 3.2):** TypewriterText for frame-driven, grapheme-safe progressive text reveal, with assistive-technology text preservation and isolated unit tests.
 - **Implemented (Phase 3.3):** WordEmphasis for caller-supplied frame-timed word highlighting, with explicit interval boundaries and unit tests.
@@ -20,7 +20,10 @@
 - **Implemented (Phase 3.6):** TransitionStage for frame-driven fade, slide, wipe, and hard-cut entrance/exit effects, with deterministic pure style calculations and boundary tests.
 - **Implemented (Phase 3.7):** SceneSeries for ordered scenes inside one Remotion composition, with calculated negative offsets for incoming fade/slide/wipe overlaps, safe overlap validation, total-frame calculation, and pure unit tests.
 - **Implemented (Phase 3.8):** Remotion root registration and an isolated typed synthetic composition demonstrating multi-scene sequencing, fade/wipe transitions, and frame-derived composition duration.
-- **Planned:** Remotion CLI/Studio setup, a short rendered integration fixture, and render verification on an isolated synthetic composition.
+- **Implemented (Phase 3.9):** Exact-pinned @remotion/cli 4.0.550, aligned with remotion and @remotion/media; local synthetic preview render verified with FFprobe.
+- **Implemented (Phase 3.10):** Remotion config defaults to no-overwrite rendering; fixed-path preview and high-quality synthetic demo commands, cross-platform npm scripts, and documentation.
+- **Planned:** Production render orchestration that validates external workspace/output paths, checks protected-file manifests, applies a human-approved render profile, and records outputs.
+- **Planned:** A short rendered integration fixture in a clean CI environment, subject to browser/codec runner constraints.
 - **Planned:** Four-layer audio router, speech-interval ducking, SFX spacing validator, and configurable mastering profiles.
 
 ## Phase 4 — Canonical Asset Registry & 5-Layer Deduplication (**PLANNED**)

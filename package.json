@@ -10,7 +10,11 @@
   "scripts": {
     "check:syntax": "node -e \"import('node:fs').then(async fs=>{const{execFileSync}=await import('node:child_process');const p=await import('node:path');const walk=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){const f=p.join(d,e.name);if(e.isDirectory())walk(f);else if(e.name.endsWith('.mjs'))execFileSync(process.execPath,['--check',f],{stdio:'inherit'})}};for(const r of['cli/lib','packages/core/src','packages/primitives/src','tests/unit'])walk(r)})\"",
     "test": "node --test tests/unit/*.test.mjs",
-    "check:types": "tsc --noEmit"
+    "check:types": "tsc --noEmit",
+    "remotion:compositions": "remotion compositions demo/src/index.tsx --config=remotion.config.ts",
+    "remotion:studio": "remotion studio demo/src/index.tsx --config=remotion.config.ts",
+    "render:demo:preview": "remotion render demo/src/index.tsx SyntheticSceneDemo renders/synthetic-demo-preview.mp4 --codec=h264 --crf=28 --x264-preset=veryfast --image-format=jpeg --jpeg-quality=80 --muted --overwrite=false --config=remotion.config.ts",
+    "render:demo:high-quality": "remotion render demo/src/index.tsx SyntheticSceneDemo renders/synthetic-demo-high-quality.mp4 --codec=h264 --crf=18 --x264-preset=medium --image-format=png --muted --overwrite=false --config=remotion.config.ts"
   },
   "keywords": [
     "antigravity",
