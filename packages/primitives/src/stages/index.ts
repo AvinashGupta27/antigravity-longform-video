@@ -12,3 +12,5 @@ export { VideoStage } from "./VideoStage";
 export type { VideoStageProps } from "./VideoStage";
 export { TransitionStage } from "./TransitionStage";
 export type { TransitionStageProps } from "./TransitionStage";
+export { SceneSeries } from "./SceneSeries";
+export type { SceneDefinition, SceneSeriesProps } from "./SceneSeries";
