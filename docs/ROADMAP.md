@@ -19,7 +19,8 @@
 - **Implemented (Phase 3.5):** VideoStage for loading-aware video rendering with the version-aligned @remotion/media package, safe playback defaults, frame trimming, fit modes, and unit tests.
 - **Implemented (Phase 3.6):** TransitionStage for frame-driven fade, slide, wipe, and hard-cut entrance/exit effects, with deterministic pure style calculations and boundary tests.
 - **Implemented (Phase 3.7):** SceneSeries for ordered scenes inside one Remotion composition, with calculated negative offsets for incoming fade/slide/wipe overlaps, safe overlap validation, total-frame calculation, and pure unit tests.
-- **Planned:** Remotion composition registration, Studio/CLI setup, a typed synthetic starter composition, and a rendered integration fixture.
+- **Implemented (Phase 3.8):** Remotion root registration and an isolated typed synthetic composition demonstrating multi-scene sequencing, fade/wipe transitions, and frame-derived composition duration.
+- **Planned:** Remotion CLI/Studio setup, a short rendered integration fixture, and render verification on an isolated synthetic composition.
 - **Planned:** Four-layer audio router, speech-interval ducking, SFX spacing validator, and configurable mastering profiles.
 
 ## Phase 4 — Canonical Asset Registry & 5-Layer Deduplication (**PLANNED**)
