@@ -22,8 +22,10 @@
 - **Implemented (Phase 3.8):** Remotion root registration and an isolated typed synthetic composition demonstrating multi-scene sequencing, fade/wipe transitions, and frame-derived composition duration.
 - **Implemented (Phase 3.9):** Exact-pinned @remotion/cli 4.0.550, aligned with remotion and @remotion/media; local synthetic preview render verified with FFprobe.
 - **Implemented (Phase 3.10):** Remotion config defaults to no-overwrite rendering; fixed-path preview and high-quality synthetic demo commands, cross-platform npm scripts, and documentation.
-- **Planned:** Production render orchestration that validates external workspace/output paths, checks protected-file manifests, applies a human-approved render profile, and records outputs.
-- **Planned:** A short rendered integration fixture in a clean CI environment, subject to browser/codec runner constraints.
+- **Implemented (Phase 3.11):** Read-only render preflight for external workspaces, JSON Schema validation, protected-file SHA-256 verification, profile-specific MP4 output roots, and no-overwrite checks.
+- **Planned:** Composition-entry-point resolution and controlled Remotion execution after a passing preflight.
+- **Planned:** Human approval gates, render manifests/logging, and post-render protected-file verification.
+- **Planned:** FFprobe verification and visual/audio QC.
 - **Planned:** Four-layer audio router, speech-interval ducking, SFX spacing validator, and configurable mastering profiles.
 
 ## Phase 4 — Canonical Asset Registry & 5-Layer Deduplication (**PLANNED**)
