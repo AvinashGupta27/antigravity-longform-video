@@ -15,8 +15,8 @@
 
 These software packages are dependencies or future external tools, not Apache-2.0 framework code. Their licenses and terms remain separate:
 
-1. **Remotion (`remotion`):**
-   - This repository pins Remotion **4.0.550**. It is governed by Remotion's separate source-available license, not Apache-2.0. React/Remotion components in this repository do not change that license.
+1. **Remotion (`remotion` and `@remotion/media`):**
+   - This repository pins Remotion **4.0.550** and the matching `@remotion/media` **4.0.550** package. Keep all Remotion packages on the same exact version; the media package is not relicensed under Apache-2.0.
    - Remotion's official FAQ and pricing pages define Free License eligibility and Company License requirements. Verify the current terms and eligibility before using Remotion commercially: [pricing](https://www.remotion.dev/pricing), [license FAQ](https://www.remotion.dev/docs/license/faq), and [terms](https://www.remotion.dev/docs/terms).
    - Remotion 5.0 has separately announced upcoming license changes; those terms apply when upgrading to v5. Do not upgrade the pinned v4 packages without reviewing the v5 terms and migration requirements: [v5 license changes](https://www.remotion.dev/docs/license/5-0-changes).
    - The Remotion CLI/Studio and rendering adapter are not installed or configured in this phase.
@@ -47,5 +47,5 @@ These software packages are dependencies or future external tools, not Apache-2.
    - Saved offline license snapshot (HTML/PDF)
    - Commercial use flag & attribution text (if required)
    - File SHA-256 checksum
-3. **Memes & Internet References:** Memes, reaction clips, and viral internet screenshots default to **`UNVERIFIED`** and are **blocked** from production timelines until a human reviewer explicitly documents rights/fair-use assessment and approval.
+3. **Memes & Internet References:** Memes, reaction clips, and viral internet screenshots default to `UNVERIFIED` and are **blocked** from production timelines until a human reviewer explicitly documents rights/fair-use assessment and approval.
 4. **Audio Hygiene:** Exclude all background music or SFX lacking verified provenance. Preserve original voiceovers unmodified.
