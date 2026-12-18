@@ -12,12 +12,13 @@
 - **Implemented (Phase 2.3):** Pinned Inter and JetBrains Mono variable WOFF2 assets (Latin and Latin Extended), exact SIL OFL 1.1 license texts, SHA-256 manifest, local-only stylesheet, deterministic font loader, and integrity tests. Other scripts fall back to host-installed fonts.
 
 ## Phase 3 — Typed React Primitives & Audio Engine (**IN PROGRESS**)
-- **Implemented (Phase 3.1):** Exact-pinned React 19.3.1, React DOM 19.3.1, Remotion 4.0.550, TypeScript 7.0.2, strict TSX type-checking, frame-progress utilities, and the first `RevealMask` and `SlideStage` primitives with unit tests.
-- **Implemented (Phase 3.2):** `TypewriterText` for frame-driven, grapheme-safe progressive text reveal, with assistive-technology text preservation and isolated unit tests.
-- **Implemented (Phase 3.3):** `WordEmphasis` for caller-supplied frame-timed word highlighting, with explicit interval boundaries and unit tests.
-- **Implemented (Phase 3.4):** `ImageStage` for loading-aware still-image rendering with validated fit modes, accessible alternative text, and unit tests.
-- **Implemented (Phase 3.5):** `VideoStage` for loading-aware video rendering with the version-aligned `@remotion/media` package, safe playback defaults, frame trimming, fit modes, and unit tests.
-- **Planned:** Scene transitions, transition timing utilities, Remotion composition registration, Studio/CLI and a typed synthetic starter composition.
+- **Implemented (Phase 3.1):** Exact-pinned React 19.3.1, React DOM 19.3.1, Remotion 4.0.550, TypeScript 7.0.2, strict TSX type-checking, frame-progress utilities, and the first RevealMask and SlideStage primitives with unit tests.
+- **Implemented (Phase 3.2):** TypewriterText for frame-driven, grapheme-safe progressive text reveal, with assistive-technology text preservation and isolated unit tests.
+- **Implemented (Phase 3.3):** WordEmphasis for caller-supplied frame-timed word highlighting, with explicit interval boundaries and unit tests.
+- **Implemented (Phase 3.4):** ImageStage for loading-aware still-image rendering with validated fit modes, accessible alternative text, and unit tests.
+- **Implemented (Phase 3.5):** VideoStage for loading-aware video rendering with the version-aligned @remotion/media package, safe playback defaults, frame trimming, fit modes, and unit tests.
+- **Implemented (Phase 3.6):** TransitionStage for frame-driven fade, slide, wipe, and hard-cut entrance/exit effects, with deterministic pure style calculations and boundary tests.
+- **Planned:** Automatic scene sequencing, crossfades between separate compositions, Remotion composition registration, Studio/CLI and a typed synthetic starter composition.
 - **Planned:** Four-layer audio router, speech-interval ducking, SFX spacing validator, and configurable mastering profiles.
 
 ## Phase 4 — Canonical Asset Registry & 5-Layer Deduplication (**PLANNED**)

@@ -1,4 +1,4 @@
-# Motion Primitives — Phases 3.1–3.5
+# Motion Primitives — Phases 3.1–3.6
 
 ## Current scope
 
@@ -9,9 +9,10 @@ The typed React primitives are stage components:
 - `TypewriterText`: progressive text reveal at a constant grapheme-cluster pace.
 - `WordEmphasis`: highlights individual word tokens within caller-supplied frame intervals.
 - `ImageStage`: still-image stage rendered through Remotion's loading-aware `Img` component.
-- `VideoStage`: video stage rendered through Remotion's recommended `Video` component from `@remotion/media`.
+- `VideoStage`: video stage rendered through Remotion's `Video` component from `@remotion/media`.
+- `TransitionStage`: frame-driven fade, slide, wipe, and hard-cut entrance/exit effects around one stage.
 
-Frame-driven components use Remotion's `useCurrentFrame()` and must run inside a Remotion composition or Player context. Media components also require a Remotion render context. None of these components create a composition, read project files, download assets, or render a complete video by themselves.
+Frame-driven components use Remotion's `useCurrentFrame()` and must run inside a Remotion composition or Player context. Media components also require a Remotion render context. None of these components create a composition, sequence separate scenes, read project files, download assets, or render a complete video by themselves.
 
 ## API
 
@@ -78,6 +79,38 @@ The component fills its parent box by default. Use `muted={false}` only when the
 
 For local media, keep the file in the composition's public assets directory and pass a path from `staticFile()`. Remote video URLs must permit cross-origin requests for browser-based media access. The component does not download or register assets, inspect source licenses, create a timeline, or route audio tracks.
 
+### TransitionStage
+
+`TransitionStage` wraps one stage and evaluates styles against the current Remotion frame. It accepts:
+
+- `children`: the scene or stage content.
+- `enter`: optional entrance effect, evaluated from frame 0 of the current sequence.
+- `exit`: optional exit effect, with a required `startFrame` relative to the current sequence.
+- `className` and `style`: wrapper class and layout/decoration styles.
+
+Supported effects:
+
+- `{ type: "cut" }`: no entrance animation; for an exit, hides the stage immediately at `startFrame`.
+- `{ type: "fade", durationInFrames }`: opacity entrance or exit.
+- `{ type: "slide", durationInFrames, direction, distancePx }`: translation from/toward one edge; direction defaults to `left`, distance defaults to 48 px.
+- `{ type: "wipe", durationInFrames, direction }`: clip-path reveal or conceal from one edge; direction defaults to `left`.
+
+Animated effects use cubic ease-out progress. Exit styles take precedence over entrance styles when both set the same CSS property. The `style` prop controls layout and decoration; transition-controlled `opacity`, `transform`, and `clipPath` are applied after it.
+
+Example:
+
+```tsx
+<TransitionStage
+  enter={{ type: "wipe", direction: "left", durationInFrames: 18 }}
+  exit={{ type: "fade", durationInFrames: 12, startFrame: 240 }}
+  style={{ width: "100%", height: "100%" }}
+>
+  <ImageStage src={staticFile("scene.webp")} alt="City skyline" />
+</TransitionStage>
+```
+
+This primitive controls a single wrapper only. It does not automatically sequence scenes, calculate overlap, create crossfades between separate scenes, or resolve which frame a scene should start/end on. The parent composition remains responsible for sequence placement and duration.
+
 ## Pure helpers
 
 - `packages/primitives/src/utils/frameProgress.mjs`: `getFrameProgress(frame, options)` and `easeOutCubic(progress)`.
@@ -85,13 +118,14 @@ For local media, keep the file in the composition's public assets directory and 
 - `packages/primitives/src/utils/wordEmphasis.mjs`: `getActiveWordIndices(frame, words)`.
 - `packages/primitives/src/utils/imageFit.mjs`: `resolveImageFit(fit)`.
 - `packages/primitives/src/utils/videoOptions.mjs`: `resolveVideoOptions(options)`.
+- `packages/primitives/src/utils/transitionStyle.mjs`: `getTransitionStyle(frame, options)`.
 
 The pure helpers are tested independently from Remotion's rendering context.
 
 ## Not implemented in these slices
 
 - Remotion CLI, Studio, composition registration, or rendering commands.
-- Scene transitions or transition timing utilities.
+- Automatic scene sequencing, scene overlap, or crossfades between separate compositions.
 - Audio routing, speech ducking, SFX scheduling, or mastering.
 - WhisperX timestamp conversion or speech-synchronized rendering.
 - Asset fetching, episode/project file access, or timeline generation.

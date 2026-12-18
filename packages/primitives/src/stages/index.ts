@@ -10,3 +10,5 @@ export { ImageStage } from "./ImageStage";
 export type { ImageStageProps } from "./ImageStage";
 export { VideoStage } from "./VideoStage";
 export type { VideoStageProps } from "./VideoStage";
+export { TransitionStage } from "./TransitionStage";
+export type { TransitionStageProps } from "./TransitionStage";
