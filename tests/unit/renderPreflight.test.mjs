@@ -147,6 +147,30 @@ test("render preflight: rejects an existing output rather than overwriting it", 
   );
 });
 
+test("render preflight: refuses to use a manifest-protected file as the output", async (t) => {
+  const fixture = createFixture();
+  t.after(() => fs.rmSync(fixture.base, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(fixture.projectDir, "previews"), { recursive: true });
+  const protectedOutput = path.join(fixture.projectDir, "previews", "protected.mp4");
+  fs.writeFileSync(protectedOutput, "immutable-original");
+  await protectOriginalFile({
+    projectDir: fixture.projectDir,
+    templateRoot: fixture.templateRoot,
+    fileRelPath: "previews/protected.mp4",
+    role: "immutable-original",
+  });
+
+  await assert.rejects(
+    prepareRenderPreflight({
+      ...fixture,
+      profile: "preview",
+      outputRelPath: "previews/protected.mp4",
+    }),
+    (error) => error.code === "PROTECTED_FILE_WRITE_BLOCKED",
+  );
+  assert.equal(fs.readFileSync(protectedOutput, "utf8"), "immutable-original");
+});
+
 test("render preflight: rejects output paths outside profile-specific folders", async (t) => {
   const fixture = createFixture();
   t.after(() => fs.rmSync(fixture.base, { recursive: true, force: true }));
