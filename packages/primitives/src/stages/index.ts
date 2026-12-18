@@ -6,3 +6,5 @@ export { TypewriterText } from "./TypewriterText";
 export type { TypewriterTextProps } from "./TypewriterText";
 export { WordEmphasis } from "./WordEmphasis";
 export type { WordEmphasisProps } from "./WordEmphasis";
+export { ImageStage } from "./ImageStage";
+export type { ImageStageProps } from "./ImageStage";
