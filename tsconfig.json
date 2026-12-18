@@ -16,6 +16,8 @@
   },
   "include": [
     "packages/primitives/src/**/*.ts",
-    "packages/primitives/src/**/*.tsx"
+    "packages/primitives/src/**/*.tsx",
+    "demo/src/**/*.ts",
+    "demo/src/**/*.tsx"
   ]
 }

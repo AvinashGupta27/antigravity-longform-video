@@ -1,6 +1,6 @@
 # Long-Form Video Production with Antigravity (`antigravity-longform-video`)
 
-> **Status:** **Phases 1–2 complete; Phase 3 in progress** — Security, Configuration, Themes, Fonts & Initial Motion Primitives (`v0.1.0-alpha.1`)  
+> **Status:** **Phases 1–2 complete; Phase 3 in progress** — Security, Configuration, Themes, Fonts, Motion Primitives & Synthetic Composition Registration (`v0.1.0-alpha.1`)  
 > **Disclaimer:** This is an independent open-source framework (Apache-2.0 for original code). It is **not** an official Google product and **not** an official Remotion product.
 
 An independent, Antigravity-ready toolkit for producing configurable, narration-led, faceless long-form videos using programmatic animation, synchronized voiceovers, licensed assets, sound design, and automated quality control.
@@ -22,14 +22,14 @@ An independent, Antigravity-ready toolkit for producing configurable, narration-
 
 ## 3. Required Tools vs. Optional Components
 
-> **Current Note:** Node.js (`>= 20.19.0`), npm, and Git are required. Ajv, React, React DOM, and Remotion are pinned in the lockfile; TypeScript and React type definitions are pinned development tools. Remotion CLI/Studio, FFmpeg, WhisperX, and asset-deduplication tools are not configured yet.
+> **Current Note:** Node.js (`>= 20.19.0`), npm, and Git are required. Ajv, React, React DOM, and Remotion are pinned in the lockfile; TypeScript and React type definitions are pinned development tools. Remotion root registration and an isolated synthetic composition are in the repository; Remotion CLI/Studio, FFmpeg, WhisperX, and asset-deduplication tools are not configured yet.
 
 | Component | Status | Role | Licensing Note |
 | :--- | :--- | :--- | :--- |
 | **Node.js (`>= 20.19.0`) & npm** | **Required (Phase 1+)** | Security modules, tests, & future CLI orchestration | Node.js MIT |
 | **Git (`2.x`)** | **Required (Phase 1+)** | Version control for template & user projects | GPLv2 |
-| **React 19.3.1 + Remotion 4.0.550** | **Installed (Phase 3.1)** | Typed frame-driven React primitives | React MIT; Remotion has separate license and eligibility terms |
-| **Remotion CLI / Studio** | *Planned* | Composition registration, preview, and rendering | Separate Remotion license; review current terms before use |
+| **React 19.3.1 + Remotion 4.0.550** | **Installed (Phase 3.1)** | Typed frame-driven React primitives, composition registration | React MIT; Remotion has separate license and eligibility terms |
+| **Remotion CLI / Studio** | *Planned* | Preview and rendering | Separate Remotion license; review current terms before use |
 | **FFmpeg & FFprobe** | *Planned (Audio/QC Phase)* | Video inspection, loudness measurement, freeze/black detection, muxing | Separately installed by user; verify build & codec licenses |
 | **WhisperX + PyTorch** | *Optional (Alignment Phase)* | Local word-level transcription & forced alignment | Separately installed in isolated Python `.venv`; check model weight licenses |
 | **Perceptual Dedup (`Pillow`, `imagehash`, `fpcalc`)** | *Optional (Asset Phase)* | Pre-download image/video/audio duplicate detection | Separately installed in isolated Python `.venv` |
@@ -41,13 +41,13 @@ An independent, Antigravity-ready toolkit for producing configurable, narration-
 Your channel identity, voiceovers, scripts, downloaded stock clips, and rendered videos **never** live inside `antigravity-longform-video/`:
 
 - **Public Template Repo (`antigravity-longform-video/`):** Read-only framework, themes, primitives, security guards, docs, and `.agents/` workflows.
-- **External User Project (`<USER_PROJECT_DIR>/`):** Created outside this repo via a future `init-project` command (`templates/starter-project/`). All CLI writes are sandboxed strictly inside `<USER_PROJECT_DIR>/` by [`cli/lib/pathSandbox.mjs`](./cli/lib/pathSandbox.mjs).
+- **External User Project (`<USER_PROJECT_DIR>/`):** Created outside this repo via a future `init-project` command (`templates/starter-project/`). All CLI writes are sandboxed strictly inside `<USER_PROJECT_DIR>` by [`cli/lib/pathSandbox.mjs`](./cli/lib/pathSandbox.mjs).
 
 ---
 
 ## 5. Planned Workflow Pillars (Under Development)
 
-- **Channel Style Customization (*Partially Implemented*):** External JSON configuration, three immutable theme presets, WCAG contrast diagnostics, local Inter/JetBrains Mono WOFF2 fonts, and the first typed React/Remotion stage primitives are implemented. Composition registration, rendering CLI, and audio mastering profiles remain planned. See [`docs/STYLE_CUSTOMIZATION.md`](./docs/STYLE_CUSTOMIZATION.md).
+- **Channel Style Customization (*Partially Implemented*):** External JSON configuration, three immutable theme presets, WCAG contrast diagnostics, local Inter/JetBrains Mono WOFF2 fonts, typed React/Remotion motion primitives, scene sequencing, and an isolated synthetic composition are implemented. CLI/Studio rendering and audio mastering profiles remain planned. See [`docs/STYLE_CUSTOMIZATION.md`](./docs/STYLE_CUSTOMIZATION.md), [`docs/MOTION_PRIMITIVES.md`](./docs/MOTION_PRIMITIVES.md), and [`docs/SYNTHETIC_DEMO.md`](./docs/SYNTHETIC_DEMO.md).
 - **Asset Licensing & Deduplication (*Planned*):** Canonical JSON asset registry with CSV export, offline license snapshots, SHA-256 + canonical ID + perceptual hash duplicate checks **before** downloading, and strict `UNVERIFIED` blocking for memes or untrusted media. See [`docs/LICENSING_AND_COMPLIANCE.md`](./docs/LICENSING_AND_COMPLIANCE.md) and [`docs/ASSET_DEDUPLICATION.md`](./docs/ASSET_DEDUPLICATION.md).
 - **Voiceover Synchronization (*Planned*):** Read-only WhisperX forced alignment locking original voiceover SHA-256 hashes (`.protected-manifest.json`) so source narration is never trimmed, stretched, or overwritten. See [`docs/WHISPERX_SETUP.md`](./docs/WHISPERX_SETUP.md).
 - **Preview & Final-Render Gates (*Planned*):** Mandatory `1280×720` review preview + FFmpeg freeze/black/loudness inspection and human sign-off before high-resolution final export.
@@ -56,20 +56,24 @@ Your channel identity, voiceovers, scripts, downloaded stock clips, and rendered
 
 ## 6. Installation & Current Verified Commands
 
-### Available Today (Phases 1–3.1)
+### Available Today (Phases 1–3.8 source and tests)
+
 1. Clone or open `antigravity-longform-video` locally.
 2. Install the locked dependency set without running package lifecycle scripts:
    ```bash
    npm ci --ignore-scripts
    ```
-3. Run syntax verification and the native Node unit test suite:
+3. Run syntax verification, TypeScript checking, and the native Node unit test suite:
    ```bash
    npm run check:syntax
    npm run check:types
    npm test
    ```
 
+The synthetic composition is registered at `demo/src/index.tsx`. Its source and timeline metadata are type-checked and unit-tested. **The MP4 render is not yet verified** because the Remotion CLI/Studio package and render integration check are separate planned work. See [`docs/SYNTHETIC_DEMO.md`](./docs/SYNTHETIC_DEMO.md).
+
 ### Future Phases (Not Yet Operational)
+
 Setup commands for Remotion rendering, WhisperX Python alignment, `init-project`, `check-asset`, and `run-qc` are **under development** and documented in [`docs/ROADMAP.md`](./docs/ROADMAP.md). Do not attempt to run unimplemented CLI subcommands yet.
 
 ---
