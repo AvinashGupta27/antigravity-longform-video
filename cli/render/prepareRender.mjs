@@ -31,10 +31,16 @@ function readValidatedJson({
   let stat;
   try {
     stat = fs.lstatSync(resolved.absPath);
-  } catch {
+  } catch (error) {
+    if (error?.code === "ENOENT") {
+      throw createSecurityError(
+        "RENDER_CONFIG_MISSING",
+        `Required ${label} file "${resolved.relativePath}" does not exist.`,
+      );
+    }
     throw createSecurityError(
-      "RENDER_CONFIG_MISSING",
-      `Required ${label} file "${resolved.relativePath}" does not exist.`,
+      "RENDER_CONFIG_READ_FAILED",
+      `Unable to inspect required ${label} "${resolved.relativePath}".`,
     );
   }
 
@@ -45,9 +51,19 @@ function readValidatedJson({
     );
   }
 
+  let raw;
+  try {
+    raw = fs.readFileSync(resolved.realPath, "utf8");
+  } catch {
+    throw createSecurityError(
+      "RENDER_CONFIG_READ_FAILED",
+      `Unable to read required ${label} "${resolved.relativePath}".`,
+    );
+  }
+
   let parsed;
   try {
-    parsed = JSON.parse(fs.readFileSync(resolved.realPath, "utf8"));
+    parsed = JSON.parse(raw);
   } catch {
     throw createSecurityError(
       "RENDER_CONFIG_INVALID_JSON",

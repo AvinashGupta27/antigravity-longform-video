@@ -15,14 +15,14 @@ The render preflight validates an external user workspace and confirms that a pr
 Run from the template repository root. Supply an absolute external project directory, an explicit profile, and a workspace-relative MP4 path:
 
 ```powershell
-npm run render:preflight -- --project-dir "D:\\VideoProjects\\ChannelA" --profile preview --output previews\\episode-01.mp4
-npm run render:preflight -- --project-dir "D:\\VideoProjects\\ChannelA" --profile final --output renders\\episode-01-final.mp4
+npm run render:preflight -- --project-dir "D:\VideoProjects\ChannelA" --profile preview --output previews\episode-01.mp4
+npm run render:preflight -- --project-dir "D:\VideoProjects\ChannelA" --profile final --output renders\episode-01-final.mp4
 ```
 
 Use `--config` only when the project configuration has a different safe relative filename:
 
 ```powershell
-npm run render:preflight -- --project-dir "D:\\VideoProjects\\ChannelA" --profile preview --output previews\\episode-01.mp4 --config config\\project.config.json
+npm run render:preflight -- --project-dir "D:\VideoProjects\ChannelA" --profile preview --output previews\episode-01.mp4 --config config\project.config.json
 ```
 
 ## Profiles

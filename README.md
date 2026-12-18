@@ -56,7 +56,7 @@ Your channel identity, voiceovers, scripts, downloaded stock clips, and rendered
 
 ## 6. Installation & Current Verified Commands
 
-### Available Today (Phases 1–3.10 source, tests, and synthetic render workflow)
+### Available Today (Phases 1–3.11 source, tests, and render preflight)
 
 1. Clone or open `antigravity-longform-video` locally.
 2. Install the locked dependency set without running package lifecycle scripts:
