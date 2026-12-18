@@ -1,6 +1,6 @@
 # External Project Configuration
 
-> **Status:** Strict JSON Schema 2020-12 validation and the three built-in theme resolvers are implemented. Font loading, motion rendering, and export integration remain planned.
+> **Status:** Strict JSON Schema 2020-12 validation, three built-in theme resolvers, and deterministic local Inter/JetBrains Mono font assets are implemented. React/Remotion registration and video export integration remain planned.
 
 User projects remain outside the template repository. Their project.config.json selects a built-in preset; style.override.json optionally replaces only explicitly supplied values.
 
@@ -39,3 +39,15 @@ WCAG thresholds enforced by the report:
 - UI boundaries and semantic accents: at least 3:1.
 
 Theme contrast reports are diagnostic. They do not guarantee accessibility for every font weight, size, state, image, or rendered composition.
+
+
+## 4. Bundled fonts
+
+Inter and JetBrains Mono variable WOFF2 files are bundled for Latin and Latin Extended glyph coverage. They are loaded from local assets only; there are no runtime font CDN requests.
+
+- Stylesheet: `assets-bundled/fonts/fonts.css`
+- Manifest and SHA-256 verification: `assets-bundled/fonts/font-manifest.json`
+- API: `listBundledFonts()`, `getBundledFont(family)`, `getBundledFontStylesheet()`, `getBundledFontStylesheetPath()`, and `verifyBundledFonts()` from `packages/core/src/theme/index.mjs`.
+- License and source provenance: [FONT_SOURCES.md](../assets-bundled/fonts/FONT_SOURCES.md).
+
+Only Latin and Latin Extended subsets are included. Unsupported writing systems fall back to fonts installed on the host. Actual Remotion/browser font registration remains a later integration step.

@@ -6,10 +6,10 @@
 - Cross-platform Node.js built-in security modules (cli/lib/pathSandbox.mjs, cli/lib/protectedManifest.mjs, cli/lib/overwriteGuard.mjs) with native node --test unit coverage.
 - Licensing policies, beginner-friendly README, and Antigravity discovery-compliant .agents/ rules & skills.
 
-## Phase 2 — Config Schemas, Theme Presets & Self-Hosted Fonts (**IN PROGRESS**)
+## Phase 2 — Config Schemas, Theme Presets & Self-Hosted Fonts (**COMPLETE**)
 - **Implemented (Phase 2.1):** Static JSON Schema 2020-12 definitions and Ajv 8.20.0 strict validators, synthetic starter examples, and configuration documentation.
 - **Implemented (Phase 2.2):** Three immutable theme presets, validated partial override resolution, WCAG contrast utilities, and tests.
-- **Planned:** Bundled SIL OFL 1.1 WOFF2 fonts with license texts and deterministic font loading.
+- **Implemented (Phase 2.3):** Pinned Inter and JetBrains Mono variable WOFF2 assets (Latin and Latin Extended), exact SIL OFL 1.1 license texts, SHA-256 manifest, local-only stylesheet, deterministic font loader, and integrity tests. Other scripts fall back to host-installed fonts.
 
 ## Phase 3 — Typed React Primitives & Audio Engine (**PLANNED**)
 - Generalized motion primitives in packages/primitives.

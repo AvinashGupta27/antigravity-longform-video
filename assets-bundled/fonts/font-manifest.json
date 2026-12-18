@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "https://github.com/fontsource/font-files",
+  "sourceCommit": "a28051ce770906e5d1db643df31be8782c883c78",
+  "license": "SIL Open Font License 1.1",
+  "families": [
+    {
+      "family": "Inter",
+      "cssFamily": "Inter",
+      "style": "normal",
+      "weight": "100 900",
+      "sourceVersion": "v21",
+      "sourceLastModified": "2026-12-08",
+      "upstreamRepository": "https://github.com/rsms/inter",
+      "upstreamGoogleFontsPath": "https://github.com/google/fonts/tree/main/ofl/inter",
+      "licenseFile": "inter/Inter-OFL-1.1.LICENSE.txt",
+      "files": [
+        {
+          "subset": "latin",
+          "path": "inter/Inter-Variable-Latin.woff2",
+          "format": "woff2",
+          "sizeBytes": 48368,
+          "sha256": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+          "sourcePath": "fonts/variable/inter/files/inter-latin-wght-normal.woff2",
+          "sourceBlobSha1": "808ce167a5ad86f09a4989773cdab7a40d3bb590"
+        },
+        {
+          "subset": "latin-ext",
+          "path": "inter/Inter-Variable-Latin-Ext.woff2",
+          "format": "woff2",
+          "sizeBytes": 85164,
+          "sha256": "8bfb02595f5ea5b0869793008207c2b3cd9f8bebb4760c53f761c23c5d80b110",
+          "sourcePath": "fonts/variable/inter/files/inter-latin-ext-wght-normal.woff2",
+          "sourceBlobSha1": "71eb703af7d8701cb490775a3d23bd5790b22863"
+        }
+      ]
+    },
+    {
+      "family": "JetBrains Mono",
+      "cssFamily": "JetBrains Mono",
+      "style": "normal",
+      "weight": "100 800",
+      "sourceVersion": "v24",
+      "sourceLastModified": "2025-09-11",
+      "upstreamRepository": "https://github.com/JetBrains/JetBrainsMono",
+      "upstreamGoogleFontsPath": "https://github.com/google/fonts/tree/main/ofl/jetbrainsmono",
+      "licenseFile": "jetbrains-mono/JetBrains-Mono-OFL-1.1.LICENSE.txt",
+      "files": [
+        {
+          "subset": "latin",
+          "path": "jetbrains-mono/JetBrainsMono-Variable-Latin.woff2",
+          "format": "woff2",
+          "sizeBytes": 40404,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+          "sourcePath": "fonts/variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+          "sourceBlobSha1": "cd5102a44c763f1cfe9f2b199fd5d7257491c0dd"
+        },
+        {
+          "subset": "latin-ext",
+          "path": "jetbrains-mono/JetBrainsMono-Variable-Latin-Ext.woff2",
+          "format": "woff2",
+          "sizeBytes": 15196,
+          "sha256": "79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e",
+          "sourcePath": "fonts/variable/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2",
+          "sourceBlobSha1": "01769d9e63d89d35d21547fdcfe84382a68cfe7c"
+        }
+      ]
+    }
+  ]
+}

@@ -31,7 +31,7 @@ None of the following tools are bundled in this repository. Users install them s
 
 - **No Automatic Redistribution:** Third-party animation repositories, skill collections, or audio toolkits are **not** vendored or redistributed automatically in this repository.
 - **No Unverified Bundled Media:** No stock footage, photographs, background music, or downloaded sound effects (such as Mixkit or Freesound files) are included as starter fixtures. Starter fixtures use synthetic data only.
-- **Self-Hosted Fonts (`assets-bundled/fonts/`):** Any font packaged in `assets-bundled/fonts/` in future phases **must** have verified redistribution rights (such as `SIL OFL 1.1` or `Apache-2.0`) and **must** ship alongside its exact license text inside `assets-bundled/licenses/`.
+- **Self-Hosted Fonts (`assets-bundled/fonts/`):** Inter and JetBrains Mono variable WOFF2 files are bundled under SIL OFL 1.1 with exact license texts beside each family. Their pinned source commit, per-file SHA-256 hashes, upstream attribution, versions, and subset coverage are recorded in [FONT_SOURCES.md](../assets-bundled/fonts/FONT_SOURCES.md). Font files retain their own licenses and are not relicensed under Apache-2.0. Additional fonts require the same provenance, license, and hash review before bundling.
 
 ---
 
