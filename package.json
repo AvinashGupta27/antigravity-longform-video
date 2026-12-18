@@ -21,6 +21,7 @@
     "workflow"
   ],
   "dependencies": {
+    "@remotion/cli": "4.0.550",
     "@remotion/media": "4.0.550",
     "ajv": "8.20.0",
     "react": "19.3.1",
