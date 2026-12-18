@@ -1,6 +1,6 @@
 # Architecture Overview
 
-> **Phase 1 Status:** The repository layout and Node.js security foundation are implemented. **Phase 2 Status:** Strict project/style config validation, theme presets, partial override resolution, and WCAG contrast reporting are implemented. React/Remotion motion primitives, media stages, transitions, scene sequencing, an isolated synthetic composition, exact-pinned CLI integration, safe synthetic render commands, and local render verification are implemented; production-workspace render orchestration, audio, assets, WhisperX integration, and remaining CLI packages are planned.
+> **Phase 1 Status:** The repository layout and Node.js security foundation are implemented. **Phase 2 Status:** Strict project/style config validation, theme presets, partial override resolution, and WCAG contrast reporting are implemented. React/Remotion motion primitives, media stages, transitions, scene sequencing, the synthetic composition, exact-pinned CLI integration, safe synthetic render commands, local render verification, and a read-only external-workspace render preflight are implemented; controlled production rendering, audio, assets, WhisperX integration, and remaining CLI packages are planned.
 
 ## 1. Core Design Principles
 
@@ -15,12 +15,13 @@
 
 | Module | Responsibility | Status |
 | :--- | :--- | :--- |
-| cli/lib/ | Path sandboxing, SHA-256 protected manifest, overwrite & backup guard | **Implemented (Phase 1)** |
+| cli/lib/ | Path sandboxing, SHA-256 protected manifest, and overwrite guard | **Implemented (Phase 1)** |
 | packages/core/src/config/ | Strict project/style config schemas and Ajv validators | **Implemented (Phase 2.1)** |
 | packages/core/src/theme/ | Built-in presets, partial override resolution, WCAG contrast helpers, deterministic bundled-font loader | **Implemented (Phase 2.2–2.3)** |
 | packages/primitives/ | Frame-driven stages, text/media components, transition effects, and ordered in-composition scene sequencing | **Implemented (Phase 3.1–3.7; partial)** |
 | demo/src/ | Remotion root registration and isolated synthetic composition entry point | **Implemented (Phase 3.8; local render verified)** |
 | remotion.config.ts + package scripts | CLI composition discovery, Studio, and fixed-path no-overwrite synthetic render profiles | **Implemented (Phase 3.9–3.10)** |
+| cli/render/ | Read-only external-workspace render preflight and safe MP4 output planning | **Implemented (Phase 3.11; no renderer invocation yet)** |
 | packages/audio/ | Speech-interval ducking, SFX spacing validation, and mastering profiles | Planned |
 | packages/assets/ | Canonical JSON asset registry and deduplication | Planned |
 | packages/qc/ | Reliability invariants and FFmpeg checks | Planned |
@@ -29,7 +30,7 @@
 
 ## 3. Render Safety Boundary
 
-The repository-level Remotion config disables output overwrites. The synthetic demo scripts also pass `--overwrite=false` and use fixed output filenames under the Git-ignored `renders/` directory. This protects existing demo output from accidental replacement, but it is not a general production-path sandbox. A production render command must validate the external project root and output path using the existing path-sandbox and protected-file modules before launching Remotion.
+The repository-level Remotion config disables output overwrites. The synthetic demo scripts also pass `--overwrite=false` and use fixed output filenames under the Git-ignored `renders/` directory. The external-workspace preflight validates the project configuration, any configured style override, protected-file SHA-256 entries, and a new MP4 destination using the existing path and overwrite guards. It does not create the destination directory or invoke Remotion. A later renderer must revalidate protected hashes after rendering.
 
 ## 4. Composition Isolation
 

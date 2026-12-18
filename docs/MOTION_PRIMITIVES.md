@@ -31,3 +31,7 @@ The repository pins `@remotion/cli` to `4.0.550`. Use the npm scripts from the r
 The root `remotion.config.ts` calls `Config.setOverwriteOutput(false)`, and both fixed-path render scripts also pass `--overwrite=false`. Existing demo output is never silently replaced. The demo outputs are under the Git-ignored `renders/` directory.
 
 These scripts are demonstration-only. The high-quality demo remains 1280×720 and is not a production master. Generic production rendering must first validate an external project workspace and output path using the path sandbox and protected-file modules; that wrapper is not implemented yet.
+
+## External render preflight
+
+The repository includes a read-only external-workspace render preflight. It validates project/style configuration, checks protected SHA-256 originals, and rejects unsafe, profile-mismatched, or existing MP4 output paths. It does not invoke Remotion or write output. See [RENDER_PREFLIGHT.md](./RENDER_PREFLIGHT.md).

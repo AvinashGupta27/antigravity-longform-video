@@ -47,7 +47,7 @@ Your channel identity, voiceovers, scripts, downloaded stock clips, and rendered
 
 ## 5. Planned Workflow Pillars (Under Development)
 
-- **Channel Style Customization (*Partially Implemented*):** External JSON configuration, three immutable theme presets, WCAG contrast diagnostics, local Inter/JetBrains Mono WOFF2 fonts, typed React/Remotion motion primitives, scene sequencing, an isolated synthetic composition, and safe synthetic CLI render commands are implemented. Production-workspace rendering and audio mastering profiles remain planned. See [`docs/STYLE_CUSTOMIZATION.md`](./docs/STYLE_CUSTOMIZATION.md), [`docs/MOTION_PRIMITIVES.md`](./docs/MOTION_PRIMITIVES.md), and [`docs/SYNTHETIC_DEMO.md`](./docs/SYNTHETIC_DEMO.md).
+- **Channel Style Customization (*Partially Implemented*):** External JSON configuration, three immutable theme presets, WCAG contrast diagnostics, local Inter/JetBrains Mono WOFF2 fonts, typed React/Remotion motion primitives, scene sequencing, an isolated synthetic composition, safe synthetic CLI render commands, and a read-only external-workspace render preflight are implemented. Controlled production rendering and audio mastering profiles remain planned. See [`docs/STYLE_CUSTOMIZATION.md`](./docs/STYLE_CUSTOMIZATION.md), [`docs/MOTION_PRIMITIVES.md`](./docs/MOTION_PRIMITIVES.md), and [`docs/SYNTHETIC_DEMO.md`](./docs/SYNTHETIC_DEMO.md).
 - **Asset Licensing & Deduplication (*Planned*):** Canonical JSON asset registry with CSV export, offline license snapshots, SHA-256 + canonical ID + perceptual hash duplicate checks **before** downloading, and strict `UNVERIFIED` blocking for memes or untrusted media. See [`docs/LICENSING_AND_COMPLIANCE.md`](./docs/LICENSING_AND_COMPLIANCE.md) and [`docs/ASSET_DEDUPLICATION.md`](./docs/ASSET_DEDUPLICATION.md).
 - **Voiceover Synchronization (*Planned*):** Read-only WhisperX forced alignment locking original voiceover SHA-256 hashes (`.protected-manifest.json`) so source narration is never trimmed, stretched, or overwritten. See [`docs/WHISPERX_SETUP.md`](./docs/WHISPERX_SETUP.md).
 - **Preview & Final-Render Gates (*Planned*):** Mandatory `1280×720` review preview + FFmpeg freeze/black/loudness inspection and human sign-off before high-resolution final export.
@@ -72,14 +72,16 @@ Your channel identity, voiceovers, scripts, downloaded stock clips, and rendered
 
 The synthetic composition is registered at `demo/src/index.tsx`. Its source and timeline metadata are type-checked and unit-tested. The repository includes `npm run remotion:compositions`, `npm run remotion:studio`, `npm run render:demo:preview`, and `npm run render:demo:high-quality`. Both render commands target the ignored `renders/` directory and explicitly refuse to overwrite existing files. A 7.8-second 1280×720 demo MP4 has been locally rendered and FFprobe-checked; CI does not render MP4s. See [`docs/SYNTHETIC_DEMO.md`](./docs/SYNTHETIC_DEMO.md).
 
+### Safe external-workspace preflight
+
+A read-only render preflight is available:
+
+```bash
+npm run render:preflight -- --project-dir "<ABSOLUTE_EXTERNAL_PROJECT_DIR>" --profile preview --output previews/episode-01.mp4
+```
+
+Use `--profile final` with an output under `renders/` or `exports/` to validate a final-profile request. The command validates project/style config, protected SHA-256 files, and an unused workspace-relative MP4 destination. It does not create folders, render, or overwrite files. See [`docs/RENDER_PREFLIGHT.md`](./docs/RENDER_PREFLIGHT.md). A controlled Remotion executor is a later phase.
+
 ### Future Phases (Not Yet Operational)
 
-Production-workspace render orchestration with validated external output paths, preview/final approval gates, FFmpeg/FFprobe quality control, WhisperX Python alignment, `init-project`, `check-asset`, and `run-qc` remain **under development** and are documented in [`docs/ROADMAP.md`](./docs/ROADMAP.md). Do not treat the fixed synthetic demo scripts as production render commands.
-
----
-
-## 7. Reporting Bugs & Contributing
-
-- Security issues: See [`SECURITY.md`](./SECURITY.md).
-- Code & documentation contributions: See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
-- License terms: Original code is **Apache-2.0** ([`LICENSE`](./LICENSE)); third-party notices and disclaimers are in [`NOTICE.md`](./NOTICE.md).
+Production-workspace Remotion execution, final-render approval, FFmpeg/FFprobe quality control, WhisperX Python alignment, `init-project`, `check-asset`, and `run-qc` remain **under development** and are documented in [`docs/ROADMAP.md`](./docs/ROADMAP.md). Do not treat the fixed synthetic demo scripts as production render commands.
