@@ -1,4 +1,4 @@
-# Motion Primitives — Phases 3.1–3.6
+# Motion Primitives — Phases 3.1–3.7
 
 ## Current scope
 
@@ -11,8 +11,9 @@ The typed React primitives are stage components:
 - `ImageStage`: still-image stage rendered through Remotion's loading-aware `Img` component.
 - `VideoStage`: video stage rendered through Remotion's `Video` component from `@remotion/media`.
 - `TransitionStage`: frame-driven fade, slide, wipe, and hard-cut entrance/exit effects around one stage.
+- `SceneSeries`: orders scenes in one composition and places incoming animated transitions over the preceding scene.
 
-Frame-driven components use Remotion's `useCurrentFrame()` and must run inside a Remotion composition or Player context. Media components also require a Remotion render context. None of these components create a composition, sequence separate scenes, read project files, download assets, or render a complete video by themselves.
+Frame-driven components use Remotion's `useCurrentFrame()` and must run inside a Remotion composition or Player context. Media components also require a Remotion render context. These primitives do not read project files, download assets, or render a complete video by themselves.
 
 ## API
 
@@ -97,19 +98,49 @@ Supported effects:
 
 Animated effects use cubic ease-out progress. Exit styles take precedence over entrance styles when both set the same CSS property. The `style` prop controls layout and decoration; transition-controlled `opacity`, `transform`, and `clipPath` are applied after it.
 
+This primitive controls a single wrapper only. It does not sequence scenes by itself.
+
+### SceneSeries
+
+`SceneSeries` places an ordered list of scenes on one Remotion timeline. It accepts one prop:
+
+- `scenes`: a non-empty array of scene definitions. Each scene requires a unique non-empty `id`, a positive safe-integer `durationInFrames`, and `children`. A scene may also provide `transitionIn`.
+
+A scene's `durationInFrames` is its complete sequence span, including any incoming overlap. An animated `transitionIn` on every scene after the first creates an overlap with the preceding scene equal to that effect's duration. The incoming scene is rendered above the outgoing scene and its `TransitionStage` animates from its own local frame zero. Omit `transitionIn` or use `{ type: "cut" }` for a hard cut. The first scene can animate in, but cannot overlap a previous scene.
+
+Supported animated `transitionIn` effects are `fade`, `slide`, and `wipe`, using the same options and cubic easing as `TransitionStage`. Scene overlaps may not exceed either adjacent scene's duration. The planner also rejects a middle scene whose incoming and outgoing overlaps together exceed its duration, preventing three scenes from overlapping at once.
+
+The pure `planSceneTimeline(scenes)` helper returns the calculated scene start frames, negative Remotion offsets, overlap lengths, and total composition duration. The input array is not mutated; the returned plan is frozen. For a timeline with no overlaps, total duration is the sum of scene durations. Otherwise it is the sum minus all incoming overlaps after the first scene.
+
 Example:
 
 ```tsx
-<TransitionStage
-  enter={{ type: "wipe", direction: "left", durationInFrames: 18 }}
-  exit={{ type: "fade", durationInFrames: 12, startFrame: 240 }}
-  style={{ width: "100%", height: "100%" }}
->
-  <ImageStage src={staticFile("scene.webp")} alt="City skyline" />
-</TransitionStage>
+import { SceneSeries, type SceneDefinition } from "./stages";
+
+const scenes: SceneDefinition[] = [
+  {
+    id: "opening",
+    durationInFrames: 180,
+    children: <OpeningScene />,
+  },
+  {
+    id: "evidence",
+    durationInFrames: 300,
+    transitionIn: { type: "fade", durationInFrames: 18 },
+    children: <EvidenceScene />,
+  },
+  {
+    id: "conclusion",
+    durationInFrames: 210,
+    transitionIn: { type: "wipe", direction: "left", durationInFrames: 12 },
+    children: <ConclusionScene />,
+  },
+];
+
+export const VideoBody = () => <SceneSeries scenes={scenes} />;
 ```
 
-This primitive controls a single wrapper only. It does not automatically sequence scenes, calculate overlap, create crossfades between separate scenes, or resolve which frame a scene should start/end on. The parent composition remains responsible for sequence placement and duration.
+The composition duration can be obtained before registration with `planSceneTimeline(scenes).durationInFrames`. `SceneSeries` must run inside a Remotion composition or Player context. It sequences scenes within one composition; it does not register compositions, create a Studio/CLI entry point, blend audio, or render video.
 
 ## Pure helpers
 
@@ -119,13 +150,13 @@ This primitive controls a single wrapper only. It does not automatically sequenc
 - `packages/primitives/src/utils/imageFit.mjs`: `resolveImageFit(fit)`.
 - `packages/primitives/src/utils/videoOptions.mjs`: `resolveVideoOptions(options)`.
 - `packages/primitives/src/utils/transitionStyle.mjs`: `getTransitionStyle(frame, options)`.
+- `packages/primitives/src/utils/sceneTimeline.mjs`: `planSceneTimeline(scenes)`.
 
 The pure helpers are tested independently from Remotion's rendering context.
 
 ## Not implemented in these slices
 
-- Remotion CLI, Studio, composition registration, or rendering commands.
-- Automatic scene sequencing, scene overlap, or crossfades between separate compositions.
+- Remotion CLI/Studio setup, composition registration, rendering commands, and rendered integration fixtures.
 - Audio routing, speech ducking, SFX scheduling, or mastering.
 - WhisperX timestamp conversion or speech-synchronized rendering.
 - Asset fetching, episode/project file access, or timeline generation.

@@ -1,6 +1,6 @@
 # Architecture Overview
 
-> **Phase 1 Status:** The repository layout and Node.js security foundation are implemented. **Phase 2 Status:** Strict project/style config validation, theme presets, partial override resolution, and WCAG contrast reporting are implemented. React/Remotion stage, text, word-emphasis, still-image, video, and stage-transition primitives are partially implemented; composition registration, rendering, automatic scene sequencing, audio, assets, WhisperX integration, and remaining CLI packages are planned.
+> **Phase 1 Status:** The repository layout and Node.js security foundation are implemented. **Phase 2 Status:** Strict project/style config validation, theme presets, partial override resolution, and WCAG contrast reporting are implemented. React/Remotion stage, text, word-emphasis, still-image, video, transition, and in-composition scene sequencing primitives are partially implemented; composition registration, rendering, audio, assets, WhisperX integration, and remaining CLI packages are planned.
 
 ## 1. Core Design Principles
 
@@ -18,9 +18,10 @@
 | cli/lib/ | Path sandboxing, SHA-256 protected manifest, overwrite & backup guard | **Implemented (Phase 1)** |
 | packages/core/src/config/ | Strict project/style config schemas and Ajv validators | **Implemented (Phase 2.1)** |
 | packages/core/src/theme/ | Built-in presets, partial override resolution, WCAG contrast helpers, deterministic bundled-font loader | **Implemented (Phase 2.2–2.3)** |
-| packages/primitives/ | Frame-driven stages (RevealMask, SlideStage), text (TypewriterText, WordEmphasis), still/video media (ImageStage, VideoStage), and entrance/exit effects (TransitionStage) | **Implemented (Phase 3.1–3.6; partial)** |
+| packages/primitives/ | Frame-driven stages, text/media components, transition effects, and ordered in-composition scene sequencing | **Implemented (Phase 3.1–3.7; partial)** |
 | packages/audio/ | Speech-interval ducking, SFX spacing validation, and mastering profiles | Planned |
 | packages/assets/ | Canonical JSON asset registry and deduplication | Planned |
 | packages/qc/ | Reliability invariants and FFmpeg checks | Planned |
 | tools/whisperx/ | Isolated read-only voiceover alignment runner | Planned |
 | tools/media-dedup/ | Optional perceptual image/video/audio fingerprinting helper | Planned |
+
