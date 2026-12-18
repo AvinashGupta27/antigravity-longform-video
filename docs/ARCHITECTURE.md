@@ -17,7 +17,7 @@
 | :--- | :--- | :--- |
 | cli/lib/ | Path sandboxing, SHA-256 protected manifest, overwrite & backup guard | **Implemented (Phase 1)** |
 | packages/core/src/config/ | Strict config schemas and Ajv validators | **Implemented (Phase 2.1)** |
-| packages/core/src/theme/ | Built-in presets, partial override resolution, WCAG contrast helpers | **Implemented (Phase 2.2)** |
+| packages/core/src/theme/ | Built-in presets, partial override resolution, WCAG contrast helpers, deterministic bundled-font loader | **Implemented (Phase 2.2–2.3)** |
 | packages/primitives/ | Reusable stages, transitions, typography, media frames, comparisons, and diagrams | Planned |
 | packages/audio/ | Speech-interval ducking, SFX spacing validation, and mastering profiles | Planned |
 | packages/assets/ | Canonical JSON asset registry and deduplication | Planned |

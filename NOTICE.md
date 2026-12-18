@@ -23,3 +23,10 @@ Future phases integrate with external software installed separately by the user.
 2. **FFmpeg & FFprobe:** Installed separately by the user. Builds vary (LGPLv2.1+, GPLv2/v3, optional proprietary/non-free codecs). Users must inspect their chosen build's configuration and license terms.
 3. **WhisperX & PyTorch / Model Weights:** Optional and separately installed in an isolated Python virtual environment. Underlying ASR and phoneme-alignment model weights (such as Faster-Whisper / CTranslate2 / wav2vec2 / pyannote) carry their own upstream licenses and access terms.
 4. **Third-Party Animation or Audio Repositories:** Not automatically redistributed by this repository. Any optional external assets or packages must be verified individually by the user.
+
+
+---
+
+## Bundled Third-Party Fonts
+
+The repository includes unmodified Inter and JetBrains Mono variable WOFF2 font files under the **SIL Open Font License 1.1**. Exact license texts, copyright notices, upstream provenance, source commit, file hashes, and script coverage are recorded in [assets-bundled/fonts/FONT_SOURCES.md](./assets-bundled/fonts/FONT_SOURCES.md) and beside each font family. These font assets retain their own licenses and are not relicensed under Apache-2.0.

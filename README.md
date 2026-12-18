@@ -1,6 +1,6 @@
 # Long-Form Video Production with Antigravity (`antigravity-longform-video`)
 
-> **Status:** **Phase 1 — Repository & Security Foundation** (`v0.1.0-alpha.1`)  
+> **Status:** **Phases 1–2 — Security, Configuration, Themes & Bundled Fonts** (`v0.1.0-alpha.1`)  
 > **Disclaimer:** This is an independent open-source framework (Apache-2.0 for original code). It is **not** an official Google product and **not** an official Remotion product.
 
 An independent, Antigravity-ready toolkit for producing configurable, narration-led, faceless long-form videos using programmatic animation, synchronized voiceovers, licensed assets, sound design, and automated quality control.
@@ -22,7 +22,7 @@ An independent, Antigravity-ready toolkit for producing configurable, narration-
 
 ## 3. Required Tools vs. Optional Components
 
-> **Phase 1 Note:** Only **Node.js (`>= 20.19.0`)** and **Git** are required to verify the Phase 1 security foundation right now. Downstream rendering, alignment, and dedup tools listed below are installed separately by the user in later phases.
+> **Current Note:** Node.js (`>= 20.19.0`), npm, and Git are required. Ajv is installed from the exact lockfile version for strict configuration validation. Rendering, alignment, and deduplication tools remain separate future integrations.
 
 | Component | Status | Role | Licensing Note |
 | :--- | :--- | :--- | :--- |
@@ -46,7 +46,7 @@ Your channel identity, voiceovers, scripts, downloaded stock clips, and rendered
 
 ## 5. Planned Workflow Pillars (Under Development)
 
-- **Channel Style Customization (*Planned*):** Override palette tokens, self-hosted `SIL OFL 1.1` fonts, spring motion intensity, transition types, safe margins, and audio mastering profiles via external JSON config without editing template source code. See [`docs/STYLE_CUSTOMIZATION.md`](./docs/STYLE_CUSTOMIZATION.md).
+- **Channel Style Customization (*Partially Implemented*):** External JSON configuration, three immutable theme presets, WCAG contrast diagnostics, and local Inter/JetBrains Mono WOFF2 fonts are implemented. React/Remotion rendering integration and audio mastering profiles remain planned. See [`docs/STYLE_CUSTOMIZATION.md`](./docs/STYLE_CUSTOMIZATION.md).
 - **Asset Licensing & Deduplication (*Planned*):** Canonical JSON asset registry with CSV export, offline license snapshots, SHA-256 + canonical ID + perceptual hash duplicate checks **before** downloading, and strict `UNVERIFIED` blocking for memes or untrusted media. See [`docs/LICENSING_AND_COMPLIANCE.md`](./docs/LICENSING_AND_COMPLIANCE.md) and [`docs/ASSET_DEDUPLICATION.md`](./docs/ASSET_DEDUPLICATION.md).
 - **Voiceover Synchronization (*Planned*):** Read-only WhisperX forced alignment locking original voiceover SHA-256 hashes (`.protected-manifest.json`) so source narration is never trimmed, stretched, or overwritten. See [`docs/WHISPERX_SETUP.md`](./docs/WHISPERX_SETUP.md).
 - **Preview & Final-Render Gates (*Planned*):** Mandatory `1280×720` review preview + FFmpeg freeze/black/loudness inspection and human sign-off before high-resolution final export.
@@ -55,13 +55,13 @@ Your channel identity, voiceovers, scripts, downloaded stock clips, and rendered
 
 ## 6. Installation & Current Verified Commands
 
-### Available Today (Phase 1 Foundation)
+### Available Today (Phases 1–2)
 1. Clone or open `antigravity-longform-video` locally.
-2. Verify Node.js (`>= 20.19.0`) is available:
+2. Install the locked dependency set without running package lifecycle scripts:
    ```bash
-   node -v
+   npm ci --ignore-scripts
    ```
-3. Run syntax verification and the native Node unit test suite (uses synthetic temporary fixtures only; zero npm packages needed):
+3. Run syntax verification and the native Node unit test suite:
    ```bash
    npm run check:syntax
    npm test

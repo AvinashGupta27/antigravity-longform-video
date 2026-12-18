@@ -18,7 +18,7 @@ Keep channel-specific settings in the external user workspace:
 
 Use resolveTheme(presetName, partialOverride) to validate and merge a partial override. It rejects invalid override data and returns a deeply frozen object. It does not write files or access the user workspace.
 
-Supported sections are colors, typography, motion, and layout. Fonts are currently stored as family-name references only; no font files are loaded in this phase.
+Supported sections are colors, typography, motion, and layout. Inter and JetBrains Mono are bundled as local variable WOFF2 fonts for Latin and Latin Extended text. Other writing systems use host-installed fallback fonts.
 
 ## 3. Contrast validation
 
@@ -28,8 +28,12 @@ Translucent foregrounds are composited over an opaque background before contrast
 
 Contrast validation does not automatically rewrite colors. It reports ratios and pass/fail results so users retain control over their visual identity.
 
-## 4. Still planned
+## 4. Self-hosted fonts
 
-- Self-hosted fonts with verified license texts and deterministic loading.
+The repository bundles Inter (weights 100–900) and JetBrains Mono (weights 100–800). Their local stylesheet is `assets-bundled/fonts/fonts.css`; use `getBundledFontStylesheet()` from `packages/core/src/theme/fontLoader.mjs` to obtain it. `verifyBundledFonts()` checks every file against the pinned SHA-256 manifest. Font files are never downloaded at runtime. See [FONT_SOURCES.md](../assets-bundled/fonts/FONT_SOURCES.md) for licensing, versions, source commits, and script coverage.
+
+## 5. Still planned
+
+- Theme-aware React/Remotion font registration and rendered-script fallback integration.
 - Theme-aware React/Remotion rendering integration.
 - Contrast checks against actual rendered states, images, and composited media.
