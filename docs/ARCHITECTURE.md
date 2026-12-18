@@ -1,6 +1,6 @@
 # Architecture Overview
 
-> **Phase 1 Status:** The repository layout and Node.js security foundation are implemented. **Phase 2 Status:** Strict project/style config validation, theme presets, partial override resolution, and WCAG contrast reporting are implemented. React/Remotion stage primitives are partially implemented; composition registration, rendering, audio, assets, and remaining CLI packages are planned.
+> **Phase 1 Status:** The repository layout and Node.js security foundation are implemented. **Phase 2 Status:** Strict project/style config validation, theme presets, partial override resolution, and WCAG contrast reporting are implemented. React/Remotion stage and text primitives are partially implemented; composition registration, rendering, audio, assets, and remaining CLI packages are planned.
 
 ## 1. Core Design Principles
 
@@ -16,11 +16,11 @@
 | Module | Responsibility | Status |
 | :--- | :--- | :--- |
 | cli/lib/ | Path sandboxing, SHA-256 protected manifest, overwrite & backup guard | **Implemented (Phase 1)** |
-| packages/core/src/config/ | Strict config schemas and Ajv validators | **Implemented (Phase 2.1)** |
+| packages/core/src/config/ | Strict project/style config schemas and Ajv validators | **Implemented (Phase 2.1)** |
 | packages/core/src/theme/ | Built-in presets, partial override resolution, WCAG contrast helpers, deterministic bundled-font loader | **Implemented (Phase 2.2–2.3)** |
-| packages/primitives/ | Frame-driven React/Remotion stages (`RevealMask`, `SlideStage`) and shared timing helpers | **Implemented (Phase 3.1; partial)** |
+| packages/primitives/ | Frame-driven React/Remotion stages (`RevealMask`, `SlideStage`, `TypewriterText`) and shared timing/text helpers | **Implemented (Phase 3.1–3.2; partial)** |
 | packages/audio/ | Speech-interval ducking, SFX spacing validation, and mastering profiles | Planned |
 | packages/assets/ | Canonical JSON asset registry and deduplication | Planned |
 | packages/qc/ | Reliability invariants and FFmpeg checks | Planned |
 | tools/whisperx/ | Isolated read-only voiceover alignment runner | Planned |
-| tools/media-dedup/ | Optional perceptual image/video/audio fingerprinting | Planned |
+| tools/media-dedup/ | Optional perceptual image/video/audio fingerprinting helper | Planned |
