@@ -1,0 +1,79 @@
+# Long-Form Video Production with Antigravity (`antigravity-longform-video`)
+
+> **Status:** **Phase 1 — Repository & Security Foundation** (`v0.1.0-alpha.1`)  
+> **Disclaimer:** This is an independent open-source framework (Apache-2.0 for original code). It is **not** an official Google product and **not** an official Remotion product.
+
+An independent, Antigravity-ready toolkit for producing configurable, narration-led, faceless long-form videos using programmatic animation, synchronized voiceovers, licensed assets, sound design, and automated quality control.
+
+---
+
+## 1. What This Project Does
+
+`antigravity-longform-video` separates the **reusable production engine** (this public repository) from **your private channel workspace** (stored in an external directory on your machine). Once all phases are implemented, it will guide creators from voiceover alignment and licensed asset research through typed React motion compositions, `720p` human-gated previews, and high-resolution final exports.
+
+---
+
+## 2. How Antigravity & ChatGPT Work Together
+
+- **What Antigravity Does:** Acts as your local engineering and production agent inside this workspace—running read-only environment audits, enforcing non-destructive file protection, verifying asset hashes/licenses, building typed scene compositions, running FFmpeg/frame QC checks, and keeping all user media strictly outside the template repository.
+- **What ChatGPT Contributes:** Acts as your upstream creative partner for topic outlining, narration-script refinement, beat-by-beat visual metaphor brainstorming, and drafting structured storyboard tables before Antigravity implements code or acquires assets. *(A dedicated ChatGPT starter prompt is planned for a subsequent phase.)*
+
+---
+
+## 3. Required Tools vs. Optional Components
+
+> **Phase 1 Note:** Only **Node.js (`>= 20.19.0`)** and **Git** are required to verify the Phase 1 security foundation right now. Downstream rendering, alignment, and dedup tools listed below are installed separately by the user in later phases.
+
+| Component | Status | Role | Licensing Note |
+| :--- | :--- | :--- | :--- |
+| **Node.js (`>= 20.19.0`) & npm** | **Required (Phase 1+)** | Security modules, tests, & future CLI orchestration | Node.js MIT |
+| **Git (`2.x`)** | **Required (Phase 1+)** | Version control for template & user projects | GPLv2 |
+| **Remotion (`remotion`, `@remotion/cli`)** | *Planned (Rendering Phase)* | Programmatic React-to-MP4 rendering adapter | **Separately licensed** (free for individuals / teams `<= 3`; paid Company License for larger teams) |
+| **FFmpeg & FFprobe** | *Planned (Audio/QC Phase)* | Video inspection, loudness measurement, freeze/black detection, muxing | Separately installed by user; verify build & codec licenses |
+| **WhisperX + PyTorch** | *Optional (Alignment Phase)* | Local word-level transcription & forced alignment | Separately installed in isolated Python `.venv`; check model weight licenses |
+| **Perceptual Dedup (`Pillow`, `imagehash`, `fpcalc`)** | *Optional (Asset Phase)* | Pre-download image/video/audio duplicate detection | Separately installed in isolated Python `.venv` |
+
+---
+
+## 4. External User Workspace Architecture
+
+Your channel identity, voiceovers, scripts, downloaded stock clips, and rendered videos **never** live inside `antigravity-longform-video/`:
+
+- **Public Template Repo (`antigravity-longform-video/`):** Read-only framework, themes, primitives, security guards, docs, and `.agents/` workflows.
+- **External User Project (`<USER_PROJECT_DIR>/`):** Created outside this repo via a future `init-project` command (`templates/starter-project/`). All CLI writes are sandboxed strictly inside `<USER_PROJECT_DIR>/` by [`cli/lib/pathSandbox.mjs`](./cli/lib/pathSandbox.mjs).
+
+---
+
+## 5. Planned Workflow Pillars (Under Development)
+
+- **Channel Style Customization (*Planned*):** Override palette tokens, self-hosted `SIL OFL 1.1` fonts, spring motion intensity, transition types, safe margins, and audio mastering profiles via external JSON config without editing template source code. See [`docs/STYLE_CUSTOMIZATION.md`](./docs/STYLE_CUSTOMIZATION.md).
+- **Asset Licensing & Deduplication (*Planned*):** Canonical JSON asset registry with CSV export, offline license snapshots, SHA-256 + canonical ID + perceptual hash duplicate checks **before** downloading, and strict `UNVERIFIED` blocking for memes or untrusted media. See [`docs/LICENSING_AND_COMPLIANCE.md`](./docs/LICENSING_AND_COMPLIANCE.md) and [`docs/ASSET_DEDUPLICATION.md`](./docs/ASSET_DEDUPLICATION.md).
+- **Voiceover Synchronization (*Planned*):** Read-only WhisperX forced alignment locking original voiceover SHA-256 hashes (`.protected-manifest.json`) so source narration is never trimmed, stretched, or overwritten. See [`docs/WHISPERX_SETUP.md`](./docs/WHISPERX_SETUP.md).
+- **Preview & Final-Render Gates (*Planned*):** Mandatory `1280×720` review preview + FFmpeg freeze/black/loudness inspection and human sign-off before high-resolution final export.
+
+---
+
+## 6. Installation & Current Verified Commands
+
+### Available Today (Phase 1 Foundation)
+1. Clone or open `antigravity-longform-video` locally.
+2. Verify Node.js (`>= 20.19.0`) is available:
+   ```bash
+   node -v
+   ```
+3. Run syntax verification and the native Node unit test suite (uses synthetic temporary fixtures only; zero npm packages needed):
+   ```bash
+   npm run check:syntax
+   npm test
+   ```
+
+### Future Phases (Not Yet Operational)
+Setup commands for Remotion rendering, WhisperX Python alignment, `init-project`, `check-asset`, and `run-qc` are **under development** and documented in [`docs/ROADMAP.md`](./docs/ROADMAP.md). Do not attempt to run unimplemented CLI subcommands yet.
+
+---
+
+## 7. Reporting Bugs & Contributing
+
+- Security issues: See [`SECURITY.md`](./SECURITY.md).
+- Code & documentation contributions: See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+- License terms: Original code is **Apache-2.0** ([`LICENSE`](./LICENSE)); third-party notices and disclaimers are in [`NOTICE.md`](./NOTICE.md).

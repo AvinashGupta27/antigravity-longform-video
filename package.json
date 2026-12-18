@@ -1,0 +1,24 @@
+{
+  "name": "antigravity-longform-video",
+  "version": "0.1.0-alpha.1",
+  "description": "Independent, Antigravity-ready framework for configurable, narration-led, faceless long-form videos (Phase 1 Foundation).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "check:syntax": "node -e \"import('node:fs').then(async fs=>{const{execFileSync}=await import('node:child_process');const p=await import('node:path');for(const d of['cli/lib','tests/unit']){for(const f of fs.readdirSync(d).filter(n=>n.endsWith('.mjs')).sort()){execFileSync(process.execPath,['--check',p.join(d,f)],{stdio:'inherit'})}}})\"",
+    "test": "node --test tests/unit/*.test.mjs"
+  },
+  "keywords": [
+    "antigravity",
+    "longform-video",
+    "motion-graphics",
+    "narration-led",
+    "documentary",
+    "workflow"
+  ],
+  "dependencies": {},
+  "devDependencies": {}
+}

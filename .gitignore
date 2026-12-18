@@ -1,0 +1,46 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*credentials*.json
+*cookies*.txt
+
+# Build, render & tool caches
+dist/
+build/
+out/
+.remotion/
+.cache/
+*.tsbuildinfo
+.probe-cli-engine-*.cjs
+
+# External/accidental user production artifacts (never commit to template repo)
+workspace/
+user-projects/
+previews/
+renders/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.mp3
+*.wav
+*.flac
+*.aac
+*.m4a
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.bak
+*.backup.*

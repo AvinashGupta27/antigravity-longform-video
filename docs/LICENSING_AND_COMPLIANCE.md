@@ -1,0 +1,49 @@
+# Licensing and Compliance Policy
+
+`antigravity-longform-video` enforces strict separation between original Apache-2.0 framework code, separately licensed external software, and user-acquired media assets.
+
+---
+
+## 1. Framework Code License
+
+- All original source code, documentation, and `.agents/` workflow definitions in this repository are licensed under the **Apache License, Version 2.0** ([`../LICENSE`](../LICENSE)).
+- This repository is an **independent project** and is **not** an official Google or Remotion product ([`../NOTICE.md`](../NOTICE.md)).
+
+---
+
+## 2. Separately Licensed External Software (User-Installed)
+
+None of the following tools are bundled in this repository. Users install them separately and are solely responsible for verifying compliance with their respective licenses:
+
+1. **Remotion (`remotion`, `@remotion/cli`, etc.):**
+   - **Disclosed Separate License:** Governed by the **Remotion License** (Source-Available), *not* Apache-2.0.
+   - **Eligibility Check Required:** Free only for individuals, non-profit organizations, and for-profit companies with up to 3 employees; larger commercial entities must purchase a Remotion Company License (`https://www.remotion.dev/docs/license/pricing`). Users must verify their current eligibility under Remotion's live license terms before installing or rendering.
+2. **FFmpeg & FFprobe:**
+   - Installed separately by the user; **never** redistributed inside this repository.
+   - Different FFmpeg builds carry different licenses (LGPLv2.1+, GPLv2/v3, or builds with optional proprietary/non-free codecs). Users must verify their local FFmpeg build configuration (`ffmpeg -version` / `LICENSE`) for commercial distribution compatibility.
+3. **WhisperX & Python Dependencies (Optional):**
+   - Installed separately in an isolated Python virtual environment.
+   - Underlying ASR, VAD, and forced-alignment model weights (Faster-Whisper, CTranslate2, wav2vec2, pyannote) carry their own upstream licenses, gated access requirements, and usage terms that users must review individually.
+
+---
+
+## 3. Third-Party Repositories & External Assets
+
+- **No Automatic Redistribution:** Third-party animation repositories, skill collections, or audio toolkits are **not** vendored or redistributed automatically in this repository.
+- **No Unverified Bundled Media:** No stock footage, photographs, background music, or downloaded sound effects (such as Mixkit or Freesound files) are included as starter fixtures. Starter fixtures use synthetic data only.
+- **Self-Hosted Fonts (`assets-bundled/fonts/`):** Any font packaged in `assets-bundled/fonts/` in future phases **must** have verified redistribution rights (such as `SIL OFL 1.1` or `Apache-2.0`) and **must** ship alongside its exact license text inside `assets-bundled/licenses/`.
+
+---
+
+## 4. User Asset Acquisition & Rights Rules
+
+1. **Public Accessibility != Reuse Rights:** Never assume an image, video, screenshot, logo, font, or sound effect is free to reuse or monetize simply because it is publicly viewable on the internet.
+2. **Mandatory Verification Metadata:** Every media or audio asset registered in an external workspace must record:
+   - Canonical source ID & source page URL
+   - Creator / rights holder
+   - Exact license name & license URL
+   - Saved offline license snapshot (HTML/PDF)
+   - Commercial use flag & attribution text (if required)
+   - File SHA-256 checksum
+3. **Memes & Internet References:** Memes, reaction clips, and viral internet screenshots default to **`UNVERIFIED`** and are **blocked** from production timelines until a human reviewer explicitly documents rights/fair-use assessment and approval.
+4. **Audio Hygiene:** Exclude all background music or SFX lacking verified provenance. Preserve original voiceovers unmodified.
