@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "colors": {
+    "background": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "text": "#0B1220",
+    "mutedText": "#475569",
+    "border": "#CBD5E1",
+    "primary": "#0369A1"
+  },
+  "typography": {
+    "bodyFont": "Inter",
+    "monoFont": "JetBrains Mono",
+    "minimumTextPx": 32,
+    "lineHeight": 1.45
+  },
+  "motion": {
+    "intensity": "balanced",
+    "transition": "clip-wipe",
+    "digitalZoomEnabled": false
+  },
+  "layout": {
+    "bottomSafeMarginPx": 112,
+    "hudMode": "minimal"
+  }
+}

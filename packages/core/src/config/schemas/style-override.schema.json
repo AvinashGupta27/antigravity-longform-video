@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:antigravity-longform-video:schema:style-override:v1",
+  "title": "Antigravity Long-Form Video Style Override",
+  "description": "External user partial style override schema (schemaVersion 1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "surface": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "text": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "mutedText": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "border": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "primary": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "secondary": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "success": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "warning": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "danger": {
+          "$ref": "#/$defs/hexColor"
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bodyFont": {
+          "$ref": "#/$defs/fontFamilyName"
+        },
+        "monoFont": {
+          "$ref": "#/$defs/fontFamilyName"
+        },
+        "minimumTextPx": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 256
+        },
+        "lineHeight": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 3
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "intensity": {
+          "type": "string",
+          "enum": [
+            "subtle",
+            "balanced",
+            "energetic",
+            "aggressive"
+          ]
+        },
+        "transition": {
+          "type": "string",
+          "enum": [
+            "clip-wipe",
+            "slide",
+            "shutter"
+          ]
+        },
+        "digitalZoomEnabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bottomSafeMarginPx": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "hudMode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "minimal",
+            "full"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+    },
+    "fontFamilyName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9 _.-]*[A-Za-z0-9])?$"
+    }
+  }
+}

@@ -6,10 +6,10 @@
 - Cross-platform Node.js built-in security modules (`cli/lib/pathSandbox.mjs`, `cli/lib/protectedManifest.mjs`, `cli/lib/overwriteGuard.mjs`) with native `node --test` unit coverage.
 - Licensing policies, beginner-friendly README, and Antigravity discovery-compliant `.agents/` rules & skills.
 
-## Phase 2 — Config Schemas, Theme Presets & Self-Hosted Fonts (*Planned*)
-- `project.config.json` and `style.override.json` validation schemas (`packages/core`).
-- Default `clean-editorial-light` preset + alternative theme presets + WCAG contrast helpers.
-- Bundled `SIL OFL 1.1` `.woff2` fonts (`assets-bundled/fonts/`) with license texts and deterministic font loader.
+## Phase 2 — Config Schemas, Theme Presets & Self-Hosted Fonts (*In Progress*)
+- **Implemented (Phase 2.1):** Static JSON Schema 2020-12 definitions and Ajv `8.20.0` strict validators (`validateProjectConfig`, `validateStyleOverride`) in [`packages/core/src/config/`](../packages/core/src/config/), synthetic starter examples in [`templates/starter-project/`](../templates/starter-project/), and [`docs/CONFIGURATION.md`](./CONFIGURATION.md).
+- *Planned:* Default `clean-editorial-light` theme runtime resolver + alternative theme presets + WCAG contrast helpers.
+- *Planned:* Bundled `SIL OFL 1.1` `.woff2` fonts (`assets-bundled/fonts/`) with license texts and deterministic font loader.
 
 ## Phase 3 — Typed React Primitives & Audio Engine (*Planned*)
 - Generalized motion primitives (`RevealMask`, `SlideStage`, `CurvedCalloutArrow`, `KineticSplitHeadline`, `MaskedMediaFrame`, comparisons, and diagrams) in `packages/primitives`.
