@@ -68,8 +68,8 @@ The image fills its parent box by default. The parent or supplied style must def
 - required `alt`: an accessible description; pass an empty string for decorative footage.
 - `fit`: `contain` (default), `cover`, `fill`, `none`, or `scale-down`.
 - `playbackRate`: finite positive speed multiplier (default `1`; reverse playback is not supported).
-- `trimBefore`: optional non-negative source-frame trim at the beginning.
-- `durationInFrames`: optional positive frame duration on the parent composition timeline.
+- `trimBefore`: optional non-negative trim measured in frames at the composition FPS.
+- `durationInFrames`: optional positive number of source frames selected starting at `trimBefore`. At constant playback speed, the clip occupies `durationInFrames / playbackRate` frames on the parent timeline.
 - `muted`: whether to drop source audio (default `true` so the future audio router can own the soundtrack).
 - `loop`: whether to repeat the source when it ends (default `false`).
 - optional `className` and `style`.

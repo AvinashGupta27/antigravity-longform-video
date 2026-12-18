@@ -13,9 +13,9 @@ export interface VideoStageProps {
   fit?: ImageFit;
   /** Playback speed. Must be greater than 0. Defaults to 1. */
   playbackRate?: number;
-  /** Number of source frames removed from the beginning. Defaults to 0. */
+  /** Number of composition frames trimmed from the source beginning. Defaults to 0. */
   trimBefore?: number;
-  /** Optional number of parent composition frames for this clip. */
+  /** Number of source frames selected from trimBefore; omitted uses the source duration. */
   durationInFrames?: number;
   /** Drop the source video's audio. Defaults to true. */
   muted?: boolean;
