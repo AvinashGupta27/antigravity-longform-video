@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
+import { validateProjectConfig } from "../../packages/core/src/config/index.mjs";
+
 import {
   checkThemeContrast,
   getContrastRatio,
@@ -152,4 +154,16 @@ test("theme: translucent surface backgrounds fail explicitly instead of being tr
         check.error?.includes("translucent background"),
     ),
   );
+});
+
+test("theme: project configuration schema accepts all shipped preset names", () => {
+  for (const preset of EXPECTED_PRESETS) {
+    const result = validateProjectConfig({
+      schemaVersion: 1,
+      project: { name: "Synthetic Theme Test" },
+      video: { width: 1920, height: 1080, fps: 30 },
+      style: { preset },
+    });
+    assert.equal(result.valid, true, preset);
+  }
 });
