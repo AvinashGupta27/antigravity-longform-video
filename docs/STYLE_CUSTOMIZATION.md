@@ -1,27 +1,35 @@
-# Style Customization Guide (Planned — Phase 2/3)
+# Style Customization Guide
 
-> **Status:** Planned specification. Theme providers and primitive packages are scheduled for upcoming implementation phases.
+Theme presets and configuration merging are implemented in Phase 2.2. Font loading and motion/rendering integration remain planned.
 
-Users will customize their channel identity inside `<USER_PROJECT_DIR>/style.override.json` and `<USER_PROJECT_DIR>/project.config.json` without editing any file inside `antigravity-longform-video/`.
+## 1. Built-in presets
 
----
+- clean-editorial-light: white and cool-neutral surfaces, deep ink, restrained blue/cyan accents.
+- warm-paper: warm off-white surfaces, earthy primary color, calm blue secondary.
+- dark-telemetry: deep navy surfaces, bright cyan and cool semantic accents.
 
-## 1. Default Preset: `clean-editorial-light`
+The preset definitions are immutable. Use listThemePresets() to discover names and getThemePreset(name) to retrieve one.
 
-The default preset models a high-contrast, unobstructed white-canvas editorial documentary style:
-- **Canvas Grounds:** `#FFFFFF`, `#F8FAFC`, `#FAF8F5` with an optional faint `80px` technical grid and subtle semantic radial blooms (`cyan`, `peach`, `red`, `emerald`, `slate`).
-- **Ink & Accents:** Deep ink `#0B1220` (`>= 7:1` contrast floor), muted slate `#475569`, borders `#CBD5E1`, semantic red `#DC2626`, cyan `#0369A1` / `#06B6D4`, emerald `#059669`, amber `#D97706`.
-- **Typography:** Self-hosted `SIL OFL 1.1` `.woff2` fonts (`Inter` + `JetBrains Mono`) with a `>= 32px` minimum readable text floor at `1920×1080` logical coordinates.
-- **Motion & Framing:** `scale === 1.0` (no digital camera zoom), directional `clipPath` mask reveals, `>= 112px` bottom safe zone, and unobstructed `16:9` media frames with any required CC BY credits placed below the frame.
+## 2. External customization
 
----
+Keep channel-specific settings in the external user workspace:
+- project.config.json selects the preset.
+- style.override.json contains only the values to override.
 
-## 2. Configurable Channel Dimensions
+Use resolveTheme(presetName, partialOverride) to validate and merge a partial override. It rejects invalid override data and returns a deeply frozen object. It does not write files or access the user workspace.
 
-Creators will be able to override:
-- **Backgrounds & Colours:** Switch between light editorial, warm paper, or dark telemetry palettes while preserving automated WCAG contrast validation.
-- **Typography:** Swap self-hosted `.woff2` font families (accompanied by verified `.LICENSE.txt` files), sizes, and line heights.
-- **Animation Intensity & Transitions:** Configure spring damping/stiffness, toggle zero-digital-zoom or zero-opacity rules, and choose `clip-wipe`, `slide`, or `shutter` transitions.
-- **Layouts & Density:** Control HUD vs. zero-HUD mode, safe margins, max simultaneous hero cards, and negative-space targets.
-- **Audio & Mastering Profiles:** Choose `preserve-natural` (measure only, zero blind DSP), `youtube-loudnorm-14` (2-pass `-14.0 LUFS` / `-1.5 dBTP`), or custom ducking/SFX levels.
-- **Resolution & FPS:** Render at `1920×1080` logical stage scaled cleanly to `1280×720` previews and `1920×1080` or `2560×1440` final exports.
+Supported sections are colors, typography, motion, and layout. Fonts are currently stored as family-name references only; no font files are loaded in this phase.
+
+## 3. Contrast validation
+
+Use relativeLuminance(hex) and getContrastRatio(foreground, background) for individual colors. checkThemeContrast(theme) evaluates text against the background and surface at 4.5:1, and UI boundaries/semantic accents at 3:1.
+
+Translucent foregrounds are composited over an opaque background before contrast is calculated. A translucent background is not treated as opaque: contrast checks report it as invalid until a known opaque backdrop is provided.
+
+Contrast validation does not automatically rewrite colors. It reports ratios and pass/fail results so users retain control over their visual identity.
+
+## 4. Still planned
+
+- Self-hosted fonts with verified license texts and deterministic loading.
+- Theme-aware React/Remotion rendering integration.
+- Contrast checks against actual rendered states, images, and composited media.

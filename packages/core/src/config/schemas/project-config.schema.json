@@ -5,12 +5,7 @@
   "description": "External user project configuration schema (schemaVersion 1).",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "schemaVersion",
-    "project",
-    "video",
-    "style"
-  ],
+  "required": ["schemaVersion", "project", "video", "style"],
   "properties": {
     "schemaVersion": {
       "type": "integer",
@@ -19,9 +14,7 @@
     "project": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "name"
-      ],
+      "required": ["name"],
       "properties": {
         "name": {
           "type": "string",
@@ -38,39 +31,25 @@
     "video": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "width",
-        "height",
-        "fps"
-      ],
+      "required": ["width", "height", "fps"],
       "properties": {
-        "width": {
-          "type": "integer",
-          "minimum": 320,
-          "maximum": 7680
-        },
-        "height": {
-          "type": "integer",
-          "minimum": 180,
-          "maximum": 4320
-        },
-        "fps": {
-          "type": "number",
-          "minimum": 1,
-          "maximum": 120
-        }
+        "width": { "type": "integer", "minimum": 320, "maximum": 7680 },
+        "height": { "type": "integer", "minimum": 180, "maximum": 4320 },
+        "fps": { "type": "number", "minimum": 1, "maximum": 120 }
       }
     },
     "style": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "preset"
-      ],
+      "required": ["preset"],
       "properties": {
         "preset": {
           "type": "string",
-          "const": "clean-editorial-light"
+          "enum": [
+            "clean-editorial-light",
+            "warm-paper",
+            "dark-telemetry"
+          ]
         },
         "overrideFile": {
           "type": "string",
