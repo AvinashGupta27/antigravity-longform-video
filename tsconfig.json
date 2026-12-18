@@ -11,13 +11,19 @@
     "noUnusedParameters": true,
     "exactOptionalPropertyTypes": false,
     "forceConsistentCasingInFileNames": true,
-    "lib": ["ES2022", "DOM"],
-    "types": ["react"]
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "types": [
+      "react"
+    ]
   },
   "include": [
     "packages/primitives/src/**/*.ts",
     "packages/primitives/src/**/*.tsx",
     "demo/src/**/*.ts",
-    "demo/src/**/*.tsx"
+    "demo/src/**/*.tsx",
+    "remotion.config.ts"
   ]
 }

@@ -22,14 +22,14 @@ An independent, Antigravity-ready toolkit for producing configurable, narration-
 
 ## 3. Required Tools vs. Optional Components
 
-> **Current Note:** Node.js (`>= 20.19.0`), npm, and Git are required. Ajv, React, React DOM, and Remotion are pinned in the lockfile; TypeScript and React type definitions are pinned development tools. Remotion root registration and an isolated synthetic composition are in the repository; Remotion CLI/Studio, FFmpeg, WhisperX, and asset-deduplication tools are not configured yet.
+> **Current Note:** Node.js (`>= 20.19.0`), npm, and Git are required. Ajv, React, React DOM, and Remotion are pinned in the lockfile; TypeScript and React type definitions are pinned development tools. Remotion 4.0.550, its exact-version CLI, root registration, an isolated synthetic composition, safe demo-render commands, and a no-overwrite Remotion config are included. FFmpeg/FFprobe workflows, WhisperX, and asset-deduplication tools are not yet integrated.
 
 | Component | Status | Role | Licensing Note |
 | :--- | :--- | :--- | :--- |
 | **Node.js (`>= 20.19.0`) & npm** | **Required (Phase 1+)** | Security modules, tests, & future CLI orchestration | Node.js MIT |
 | **Git (`2.x`)** | **Required (Phase 1+)** | Version control for template & user projects | GPLv2 |
-| **React 19.3.1 + Remotion 4.0.550** | **Installed (Phase 3.1)** | Typed frame-driven React primitives, composition registration | React MIT; Remotion has separate license and eligibility terms |
-| **Remotion CLI / Studio** | *Planned* | Preview and rendering | Separate Remotion license; review current terms before use |
+| **React 19.3.1 + Remotion 4.0.550** | **Installed (Phase 3.1–3.10)** | Typed motion primitives, composition registration, CLI rendering | React MIT; Remotion has separate license and eligibility terms |
+| **Remotion CLI / Studio** | **Installed (Phase 3.9)** | Composition discovery, Studio preview, local MP4 rendering | Separate Remotion license; review the terms for the pinned 4.0.550 version |
 | **FFmpeg & FFprobe** | *Planned (Audio/QC Phase)* | Video inspection, loudness measurement, freeze/black detection, muxing | Separately installed by user; verify build & codec licenses |
 | **WhisperX + PyTorch** | *Optional (Alignment Phase)* | Local word-level transcription & forced alignment | Separately installed in isolated Python `.venv`; check model weight licenses |
 | **Perceptual Dedup (`Pillow`, `imagehash`, `fpcalc`)** | *Optional (Asset Phase)* | Pre-download image/video/audio duplicate detection | Separately installed in isolated Python `.venv` |
@@ -70,11 +70,11 @@ Your channel identity, voiceovers, scripts, downloaded stock clips, and rendered
    npm test
    ```
 
-The synthetic composition is registered at `demo/src/index.tsx`. Its source and timeline metadata are type-checked and unit-tested. **The MP4 render is not yet verified** because the Remotion CLI/Studio package and render integration check are separate planned work. See [`docs/SYNTHETIC_DEMO.md`](./docs/SYNTHETIC_DEMO.md).
+The synthetic composition is registered at `demo/src/index.tsx`. Its source and timeline metadata are type-checked and unit-tested. The repository includes `npm run remotion:compositions`, `npm run remotion:studio`, `npm run render:demo:preview`, and `npm run render:demo:high-quality`. Both render commands target the ignored `renders/` directory and explicitly refuse to overwrite existing files. A 7.8-second 1280×720 demo MP4 has been locally rendered and FFprobe-checked; CI does not render MP4s. See [`docs/SYNTHETIC_DEMO.md`](./docs/SYNTHETIC_DEMO.md).
 
 ### Future Phases (Not Yet Operational)
 
-Setup commands for Remotion rendering, WhisperX Python alignment, `init-project`, `check-asset`, and `run-qc` are **under development** and documented in [`docs/ROADMAP.md`](./docs/ROADMAP.md). Do not attempt to run unimplemented CLI subcommands yet.
+Production-workspace render orchestration with validated external output paths, preview/final approval gates, FFmpeg/FFprobe quality control, WhisperX Python alignment, `init-project`, `check-asset`, and `run-qc` remain **under development** and are documented in [`docs/ROADMAP.md`](./docs/ROADMAP.md). Do not treat the fixed synthetic demo scripts as production render commands.
 
 ---
 

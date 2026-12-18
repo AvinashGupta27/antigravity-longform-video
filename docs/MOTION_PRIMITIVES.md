@@ -1,4 +1,4 @@
-# Motion Primitives — Phases 3.1–3.8
+# Motion Primitives — Phases 3.1–3.10
 
 ## Current scope
 
@@ -17,9 +17,17 @@ The typed React primitives are stage components:
 
 `demo/src/index.tsx` is the Remotion entry point and calls `registerRoot(Root)`. `demo/src/Root.tsx` registers `SyntheticSceneDemo` as a `1280 × 720`, `30 FPS` composition. The duration is derived from the three-scene timeline in `demo/src/demoConfig.mjs`: two incoming 18-frame overlaps reduce the combined sequence to 234 frames (7.8 seconds).
 
-The demo uses only inline CSS and typography. It contains no real channel assets, voiceovers, downloaded media, or user-project paths. See [SYNTHETIC_DEMO.md](./SYNTHETIC_DEMO.md) for its isolation boundary and current rendering limitation.
+The demo uses only inline CSS and typography. It contains no real channel assets, voiceovers, downloaded media, or user-project paths. See [SYNTHETIC_DEMO.md](./SYNTHETIC_DEMO.md) for its isolation boundary and render commands.
 
-## Execution status
+## CLI workflow and safety
 
-This phase registers the React composition but does not add `@remotion/cli` or claim a rendered MP4. The CLI/Studio setup and short synthetic render check remain a separate planned step.
+The repository pins `@remotion/cli` to `4.0.550`. Use the npm scripts from the repository root:
 
+- `npm run remotion:compositions`: discover composition IDs.
+- `npm run remotion:studio`: open the demo in Remotion Studio.
+- `npm run render:demo:preview`: fast preview profile.
+- `npm run render:demo:high-quality`: higher-quality synthetic demo profile.
+
+The root `remotion.config.ts` calls `Config.setOverwriteOutput(false)`, and both fixed-path render scripts also pass `--overwrite=false`. Existing demo output is never silently replaced. The demo outputs are under the Git-ignored `renders/` directory.
+
+These scripts are demonstration-only. The high-quality demo remains 1280×720 and is not a production master. Generic production rendering must first validate an external project workspace and output path using the path sandbox and protected-file modules; that wrapper is not implemented yet.

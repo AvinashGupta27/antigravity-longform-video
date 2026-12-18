@@ -1,6 +1,6 @@
 # Architecture Overview
 
-> **Phase 1 Status:** The repository layout and Node.js security foundation are implemented. **Phase 2 Status:** Strict project/style config validation, theme presets, partial override resolution, and WCAG contrast reporting are implemented. React/Remotion motion primitives, media stages, transitions, scene sequencing, and an isolated synthetic composition are partially implemented; CLI/Studio setup, rendering, audio, assets, WhisperX integration, and remaining CLI packages are planned.
+> **Phase 1 Status:** The repository layout and Node.js security foundation are implemented. **Phase 2 Status:** Strict project/style config validation, theme presets, partial override resolution, and WCAG contrast reporting are implemented. React/Remotion motion primitives, media stages, transitions, scene sequencing, an isolated synthetic composition, exact-pinned CLI integration, safe synthetic render commands, and local render verification are implemented; production-workspace render orchestration, audio, assets, WhisperX integration, and remaining CLI packages are planned.
 
 ## 1. Core Design Principles
 
@@ -19,13 +19,18 @@
 | packages/core/src/config/ | Strict project/style config schemas and Ajv validators | **Implemented (Phase 2.1)** |
 | packages/core/src/theme/ | Built-in presets, partial override resolution, WCAG contrast helpers, deterministic bundled-font loader | **Implemented (Phase 2.2–2.3)** |
 | packages/primitives/ | Frame-driven stages, text/media components, transition effects, and ordered in-composition scene sequencing | **Implemented (Phase 3.1–3.7; partial)** |
-| demo/src/ | Remotion root registration and isolated synthetic composition entry point | **Implemented (Phase 3.8; render unverified)** |
+| demo/src/ | Remotion root registration and isolated synthetic composition entry point | **Implemented (Phase 3.8; local render verified)** |
+| remotion.config.ts + package scripts | CLI composition discovery, Studio, and fixed-path no-overwrite synthetic render profiles | **Implemented (Phase 3.9–3.10)** |
 | packages/audio/ | Speech-interval ducking, SFX spacing validation, and mastering profiles | Planned |
 | packages/assets/ | Canonical JSON asset registry and deduplication | Planned |
 | packages/qc/ | Reliability invariants and FFmpeg checks | Planned |
 | tools/whisperx/ | Isolated read-only voiceover alignment runner | Planned |
 | tools/media-dedup/ | Optional perceptual image/video/audio fingerprinting helper | Planned |
 
-## 3. Composition Isolation
+## 3. Render Safety Boundary
+
+The repository-level Remotion config disables output overwrites. The synthetic demo scripts also pass `--overwrite=false` and use fixed output filenames under the Git-ignored `renders/` directory. This protects existing demo output from accidental replacement, but it is not a general production-path sandbox. A production render command must validate the external project root and output path using the existing path-sandbox and protected-file modules before launching Remotion.
+
+## 4. Composition Isolation
 
 The repository's synthetic demo is a code-only Remotion composition. It imports the reusable stage primitives but does not load a user workspace, source video, voiceover, or network asset. Production episode files remain outside the template repository.
